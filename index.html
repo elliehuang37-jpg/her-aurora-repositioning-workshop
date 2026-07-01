@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HER AURORA · 個人品牌重新定位與商業模式工作坊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#071B16;
+    --bg-deep-2:#0A2420;
+    --panel:#0E2E27;
+    --panel-2:#123A31;
+    --panel-3:#16453A;
+    --border:#2C5347;
+    --border-soft:#1E3F35;
+    --gold:#CBA24B;
+    --gold-bright:#EBCE86;
+    --gold-dim:#8B7238;
+    --text:#EDE8D8;
+    --text-soft:#C7CFC7;
+    --text-mute:#8FA398;
+    --warn:#C97B5B;
+    --warn-bg:#2A1F17;
+    --radius:14px;
+    --serif:'Cormorant Garamond', 'Noto Serif TC', serif;
+    --sans:'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    --mono:'DM Mono', 'Courier New', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:radial-gradient(circle at 20% 0%, #0D2E27 0%, var(--bg-deep) 55%, #051411 100%);
+    color:var(--text);
+    font-family:var(--sans);
+    min-height:100vh;
+    line-height:1.7;
+  }
+  ::selection{background:var(--gold-dim);color:#fff;}
+  a{color:var(--gold-bright);}
+
+  /* ---------- App shell ---------- */
+  .app{display:flex;min-height:100vh;}
+
+  .sidebar{
+    width:268px;flex:none;
+    background:linear-gradient(180deg,#082019,#061713);
+    border-right:1px solid var(--border-soft);
+    padding:28px 20px 20px;
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+  }
+  .side-brand{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
+  .side-brand .mark{width:38px;height:38px;flex:none;}
+  .side-brand .wordmark{font-family:var(--mono);font-size:12.5px;letter-spacing:2.5px;color:var(--gold-bright);}
+  .side-brand .tagline{font-family:var(--serif);font-size:15px;color:var(--text-soft);font-style:italic;margin-top:2px;}
+  .side-divider{height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent);margin:20px 0 18px;}
+
+  .side-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+  .side-step{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 12px;border-radius:10px;cursor:pointer;
+    color:var(--text-mute);font-size:13.5px;
+    border:1px solid transparent;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .side-step:hover{background:rgba(203,162,75,.08);color:var(--text-soft);}
+  .side-step.active{background:rgba(203,162,75,.14);border-color:var(--border);color:var(--gold-bright);font-weight:600;}
+  .side-step .num{
+    width:24px;height:24px;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:11px;
+    border:1px solid var(--border);color:var(--text-mute);
+  }
+  .side-step.active .num{border-color:var(--gold);color:var(--gold-bright);background:rgba(203,162,75,.12);}
+  .side-step.done .num{border-color:var(--gold-dim);color:var(--gold);background:transparent;}
+  .side-step.done .num::after{content:'✓';font-size:11px;}
+  .side-step.done .num span{display:none;}
+
+  .side-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--border-soft);font-size:11.5px;color:var(--text-mute);}
+  .side-foot .fill{height:5px;background:var(--border-soft);border-radius:6px;overflow:hidden;margin-bottom:8px;}
+  .side-foot .fill i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold-bright));transition:width .3s;}
+
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 40px;border-bottom:1px solid var(--border-soft);
+    background:rgba(7,27,22,.55);backdrop-filter:blur(6px);
+    position:sticky;top:0;z-index:5;
+  }
+  .topbar .crumb{font-family:var(--mono);font-size:11.5px;letter-spacing:1.5px;color:var(--text-mute);}
+  .topbar .crumb b{color:var(--gold-bright);font-weight:500;}
+  .topbar .pct{font-family:var(--mono);font-size:12px;color:var(--gold);}
+
+  .content{flex:1;padding:44px 56px 90px;max-width:920px;}
+
+  /* ---------- Hero (intro step) ---------- */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;margin-bottom:46px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--gold);margin-bottom:14px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1.25;margin:0 0 16px;color:var(--gold-bright);}
+  .hero .sub{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--text-soft);margin:0 0 22px;line-height:1.6;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--text-mute);margin-bottom:28px;}
+  .meta-row span b{color:var(--text-soft);font-weight:500;}
+  .hero-art{width:100%;}
+  .hero-art svg{width:100%;height:auto;display:block;}
+
+  .recap{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 28px;margin-bottom:34px;
+  }
+  .recap summary{cursor:pointer;font-family:var(--serif);font-size:20px;color:var(--gold-bright);font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;}
+  .recap summary::-webkit-details-marker{display:none;}
+  .recap summary .arrow{font-family:var(--mono);color:var(--gold);transition:transform .2s;}
+  .recap[open] summary .arrow{transform:rotate(90deg);}
+  .recap p.lead{color:var(--text-mute);font-size:13.5px;margin:6px 0 0;}
+  .recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-top:20px;}
+  .recap-item h4{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--gold);margin:0 0 6px;text-transform:uppercase;}
+  .recap-item p{margin:0;font-size:14px;color:var(--text-soft);}
+  .recap-quote{
+    margin-top:20px;padding:14px 18px;border-left:3px solid var(--gold);
+    background:rgba(203,162,75,.07);font-style:italic;color:var(--text-soft);font-size:14px;border-radius:0 8px 8px 0;
+  }
+
+  /* ---------- Step header ---------- */
+  .step-header{margin-bottom:30px;}
+  .step-header .eyebrow{margin-bottom:10px;}
+  .step-header h2{font-family:var(--serif);font-size:32px;color:var(--gold-bright);margin:0 0 10px;font-weight:600;}
+  .step-header p{color:var(--text-soft);font-size:15px;max-width:640px;margin:0;}
+
+  /* ---------- Field cards ---------- */
+  .field-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 28px;margin-bottom:22px;
+  }
+  .field-card.plain{background:transparent;border-color:transparent;padding:0;}
+  .field-card-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border-soft);}
+  .field-card-header h3{font-family:var(--serif);font-size:21px;color:var(--gold-bright);margin:0;font-weight:600;}
+  .field-card-header .note{font-size:12px;color:var(--text-mute);font-style:italic;}
+
+  .field{margin-bottom:20px;}
+  .field:last-child{margin-bottom:0;}
+  .field label.flabel{display:block;font-size:14px;color:var(--text-soft);margin-bottom:8px;font-weight:500;}
+  .field .help{font-size:12.5px;color:var(--text-mute);margin:-4px 0 8px;}
+  .field .counter{font-size:11.5px;color:var(--text-mute);text-align:right;margin-top:4px;font-family:var(--mono);}
+
+  input[type="text"], input[type="number"], textarea{
+    width:100%;background:var(--bg-deep-2);border:1px solid var(--border);color:var(--text);
+    border-radius:9px;padding:11px 14px;font-family:var(--sans);font-size:14.5px;
+    outline:none;transition:border-color .15s, box-shadow .15s;resize:vertical;
+  }
+  textarea{min-height:84px;line-height:1.6;}
+  input[type="text"]:focus, input[type="number"]:focus, textarea:focus{
+    border-color:var(--gold);box-shadow:0 0 0 3px rgba(203,162,75,.15);
+  }
+  input::placeholder, textarea::placeholder{color:#5C6C63;}
+
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:9px;}
+  .chip{
+    padding:8px 15px;border-radius:20px;border:1px solid var(--border);
+    background:var(--bg-deep-2);color:var(--text-soft);font-size:13px;cursor:pointer;
+    transition:all .15s;user-select:none;
+  }
+  .chip:hover{border-color:var(--gold-dim);}
+  .chip.selected{background:linear-gradient(135deg,rgba(203,162,75,.9),rgba(203,162,75,.65));border-color:var(--gold);color:#1a1406;font-weight:600;}
+
+  .radio-group{display:flex;flex-direction:column;gap:9px;}
+  .radio-option{
+    display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:9px;
+    border:1px solid var(--border);background:var(--bg-deep-2);cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .radio-option:hover{border-color:var(--gold-dim);}
+  .radio-option.selected{border-color:var(--gold);background:rgba(203,162,75,.1);}
+  .radio-option input{margin-top:3px;accent-color:var(--gold);}
+  .radio-option span{font-size:14px;color:var(--text-soft);}
+  .radio-option.selected span{color:var(--gold-bright);}
+
+  .check-option{
+    display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:9px;
+    border:1px solid var(--border);background:var(--bg-deep-2);cursor:pointer;margin-bottom:8px;transition:border-color .15s;
+  }
+  .check-option:hover{border-color:var(--gold-dim);}
+  .check-option.selected{border-color:var(--gold);background:rgba(203,162,75,.1);}
+  .check-option input{margin-top:3px;accent-color:var(--gold);}
+  .check-option span{font-size:14px;color:var(--text-soft);}
+
+  .range-field{display:flex;align-items:center;gap:16px;}
+  input[type="range"]{flex:1;accent-color:var(--gold);height:4px;}
+  .range-value{
+    font-family:var(--mono);font-size:14px;color:var(--gold-bright);min-width:64px;text-align:right;
+  }
+
+  .warn-box{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--warn-bg);border:1px solid #4A3221;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:13px;color:#E0B79A;
+  }
+  .warn-box .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none;margin-top:6px;}
+
+  /* ---------- Buttons ---------- */
+  .actions-row{display:flex;justify-content:space-between;align-items:center;margin-top:36px;gap:14px;}
+  .btn{
+    font-family:var(--sans);font-size:14px;font-weight:600;padding:12px 26px;border-radius:9px;
+    border:1px solid var(--gold);cursor:pointer;transition:transform .12s, opacity .12s;letter-spacing:.3px;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#1A1406;border-color:var(--gold-bright);}
+  .btn-primary:hover{opacity:.92;}
+  .btn-ghost{background:transparent;color:var(--text-soft);border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--gold-dim);color:var(--gold-bright);}
+  .btn-lg{padding:15px 34px;font-size:15px;}
+  .btn[disabled]{opacity:.35;cursor:not-allowed;}
+
+  /* ---------- Summary ---------- */
+  .summary-section{margin-bottom:28px;}
+  .summary-section h3{
+    font-family:var(--serif);font-size:22px;color:var(--gold-bright);margin:0 0 4px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .summary-section h3 .idx{font-family:var(--mono);font-size:13px;color:var(--gold-dim);}
+  .summary-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;}
+  .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;}
+  .summary-item h5{font-family:var(--mono);font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin:0 0 5px;}
+  .summary-item p{margin:0;font-size:14px;color:var(--text-soft);white-space:pre-wrap;}
+  .summary-item p.empty{color:var(--text-mute);font-style:italic;}
+  .summary-engines{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+  .engine-mini{background:var(--bg-deep-2);border:1px solid var(--border-soft);border-radius:10px;padding:14px 16px;}
+  .engine-mini h6{font-family:var(--serif);font-size:15px;color:var(--gold-bright);margin:0 0 8px;}
+  .engine-mini p{margin:0 0 4px;font-size:12.5px;color:var(--text-soft);}
+
+  .final-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+
+  footer.sig{margin-top:50px;padding-top:22px;border-top:1px solid var(--border-soft);font-size:12px;color:var(--text-mute);font-style:italic;}
+
+  @media print{
+    body{background:#fff;color:#1a1a1a;}
+    .sidebar,.topbar,.actions-row,.final-actions,#introStep,.recap summary .arrow{display:none !important;}
+    .content{max-width:100%;padding:0;}
+    .summary-card,.field-card{background:#fff;border-color:#ccc;}
+    .summary-item p,.field-card-header h3,.summary-section h3{color:#1a1a1a;}
+    .step-panel{display:block !important;}
+  }
+
+  @media (max-width:900px){
+    .sidebar{display:none;}
+    .content{padding:30px 20px 70px;}
+    .hero{grid-template-columns:1fr;}
+    .row2,.recap-grid{grid-template-columns:1fr;}
+    .summary-engines{grid-template-columns:1fr;}
+    .topbar{padding:14px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <nav class="sidebar">
+    <div class="side-brand">
+      <svg class="mark" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="#CBA24B" stroke-width="1.4"/><path d="M30 14 L38 20 L38 32 C38 40 34 45 30 47 C26 45 22 40 22 32 L22 20 Z" fill="none" stroke="#CBA24B" stroke-width="1.6"/><path d="M24 30 L28 35 L37 22" fill="none" stroke="#EBCE86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <div class="wordmark">HER AURORA</div>
+        <div class="tagline" style="font-size:12.5px;">重新定位工作坊</div>
+      </div>
+    </div>
+    <div class="side-divider"></div>
+    <ul class="side-steps" id="sideSteps"></ul>
+    <div class="side-foot">
+      <div class="fill"><i id="progressFillSide" style="width:0%"></i></div>
+      <span id="progressLabelSide">尚未開始</span>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="topbar">
+      <div class="crumb">HER AURORA · REPOSITIONING LAB — <b id="crumbTitle">起點</b></div>
+      <div class="pct" id="pctLabel">0%</div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   HER AURORA — 個人品牌重新定位與商業模式工作坊
+   Vanilla JS, single file, localStorage persistence
+   ========================================================= */
+
+const STORAGE_KEY = 'herAuroraReposition_v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e){ state = {}; }
+
+function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function setVal(key, val){ state[key] = val; persist(); }
+function getVal(key, fallback){ return (state[key] === undefined || state[key] === null) ? fallback : state[key]; }
+
+/* ---------------------------------------------------------
+   STEP DEFINITIONS
+--------------------------------------------------------- */
+const STEPS = [
+  { id:'intro', nav:'起點' },
+
+  { id:'past', nav:'回顧過去', title:'回顧過去：妳的品牌資產盤點',
+    subtitle:'先誠實盤點「她的極光」過去累積了什麼、又卡在哪裡——重新定位不是推翻過去，而是從已有的資產裡，找出真正值得放大的部分。',
+    fields:[
+      { type:'staticHtml', html:`
+        <div class="recap-quote">「過去妳投入了大量心力打造『她的極光』的內容系統、視覺識別與五代理人內容生產架構，但這些都還停留在內容資產與品牌雛形的階段，尚未轉化為實際的商業模式與現金流。」——摘自妳的舊版規劃</div>
+      `},
+      { type:'sectionTitle', label:'舊資產盤點' },
+      { key:'assets_built', type:'chips', label:'過去投入心力打造的資產有哪些？（可多選）',
+        options:['她的極光內容系統','視覺識別／品牌形象','五代理人內容生產架構','社群追蹤者與 LINE 社群','EMBA 同學人脈網絡'] },
+      { key:'assets_other', type:'text', label:'其他資產（選填）', placeholder:'還有什麼是妳已經擁有、但還沒被說出來的？' },
+      { key:'assets_value', type:'textarea', label:'這些資產目前為妳帶來了什麼？',
+        placeholder:'例如：一定的知名度與信任感，但尚未轉化為穩定收入……' },
+      { type:'sectionTitle', label:'卡住的原因' },
+      { key:'stuck_reason', type:'radio', label:'過去的定位，最主要卡在哪裡？',
+        options:['品牌語彙與同類創作者重疊，難以被市場辨識','「女性成長／心靈療癒」類別已高度飽和','內容深度足夠，但缺乏具體的商業轉化路徑','命題太抽象，難以在三十秒內說清楚','其他'] },
+      { key:'stuck_reason_other', type:'text', label:'若選了「其他」，請說明', placeholder:'選填' },
+      { key:'keep_most', type:'textarea', label:'舊定位裡，妳最想保留、捨不得丟掉的部分是什麼？',
+        placeholder:'例如：對榮格、NLP、薩提爾與東方哲學的內在工作深度……' },
+    ]},
+
+  { id:'present', nav:'現在盤點', title:'現在盤點：妳的稀缺資產交集',
+    subtitle:'妳擁有的不是一般網紅或心靈老師的資產組合，而是十六年外商直銷業務治理實戰，疊加上深度內在工作訓練——這個交集，很少同時存在於同一個人身上。',
+    fields:[
+      { type:'sectionTitle', label:'業務／管理實戰' },
+      { key:'years_experience', type:'number', label:'業務／管理實戰年資（年）', placeholder:'16' },
+      { key:'teams_led', type:'text', label:'妳曾經／目前帶領過的團隊或職能',
+        placeholder:'例如：直銷、電銷、門市、訓練培訓、業務分析、全通路開發' },
+      { key:'achievements', type:'textarea', label:'具體達成過、可以被驗證的成果',
+        placeholder:'業績目標達成、組織轉型推動、跨國提案……' },
+      { type:'sectionTitle', label:'內在工作訓練' },
+      { key:'inner_work', type:'chips', label:'妳長期投入的內在功夫（可多選）',
+        options:['榮格心理學','NLP','薩提爾模式','希塔療癒','東方哲學（金剛經／心經／莊子）'] },
+      { key:'inner_work_other', type:'text', label:'其他內在工作（選填）', placeholder:'' },
+      { type:'sectionTitle', label:'交集辨識' },
+      { key:'intersection', type:'textarea', label:'這兩個世界疊加起來，妳能做到「別人拿不走」的事是什麼？',
+        placeholder:'提示：試著完成這句話——「我是少數同時具備＿＿＿與＿＿＿的人。」', maxLength:300 },
+      { key:'scarcity_score', type:'range', label:'這個交集，此刻在市場上有多稀缺？', min:1, max:10, step:1, def:7, unit:' / 10' },
+    ]},
+
+  { id:'positioning', nav:'利基定位', title:'利基市場重新定位',
+    subtitle:'把品牌命題從偏內容取向的抽象語彙，收斂為更具商業辨識度、能被企業採購與個人付費的專業定位。',
+    fields:[
+      { key:'old_positioning', type:'text', label:'舊命題／舊定位語彙', placeholder:'例：女性內在成長與心理學分享' },
+      { key:'new_positioning', type:'text', label:'新命題聚焦方向', placeholder:'例：業績心理學／業務身心整合／妳的自訂命名' },
+      { key:'elevator_pitch', type:'textarea', label:'30 字內電梯簡報：向陌生人說明妳現在做什麼', maxLength:60,
+        placeholder:'一句話，讓陌生人聽完就知道要不要找妳' },
+      { key:'problem_to_solve', type:'textarea', label:'妳要解決的是什麼具體、可被驗證成效的問題？',
+        placeholder:'例如：幫業務工作者把「知道」轉化為「做得到」，突破業績天花板' },
+      { key:'identity_name', type:'text', label:'妳想被稱為什麼身分／妳的方法論想叫什麼名字？',
+        placeholder:'例：業績心理學教練、業務身心整合師……' },
+    ]},
+
+  { id:'audience', nav:'目標客群', title:'目標客群雙圈定位',
+    subtitle:'核心圈是變現主力，外圈是內容擴散與長期信任的基礎盤，兩者透過內容互相餵養、逐步靠攏。',
+    fields:[
+      { type:'sectionTitle', label:'核心圈：變現主力客群' },
+      { key:'core_age_min', type:'number', label:'核心客群年齡下限', placeholder:'35' },
+      { key:'core_age_max', type:'number', label:'核心客群年齡上限', placeholder:'50' },
+      { key:'core_industry', type:'chips', label:'核心客群所在產業／角色（可多選）',
+        options:['直銷','保險','零售門市','一般業務／銷售','團隊管理者'] },
+      { key:'core_pain', type:'chips', label:'她們最典型的卡點（可多選）',
+        options:['業績停滯／團隊帶領吃力','自我懷疑、害怕被拒絕','把工作表現與自我價值過度綁定','上過很多技巧課卻無法穩定執行','對是否要留在這個行業感到動搖'] },
+      { type:'sectionTitle', label:'外圈：內容擴散與信任基礎' },
+      { key:'outer_desc', type:'textarea', label:'外圈延伸客群：她們是誰？為什麼還留在妳身邊？',
+        placeholder:'例如：關注榮格、NLP、內在覺察與自我探索，追求生命意義感的女性讀者' },
+      { type:'sectionTitle', label:'差異化定位' },
+      { key:'diff_business_coach', type:'textarea', label:'市場上的「業務教練型」角色，強在哪裡、缺在哪裡？',
+        placeholder:'擅長話術、系統與紀律，但對深層心理動力的理解停留在表層' },
+      { key:'diff_healer', type:'textarea', label:'市場上的「心靈療癒型」角色，強在哪裡、缺在哪裡？',
+        placeholder:'擅長內在探索與情緒工作，但缺乏真實商業現場經驗' },
+      { key:'diff_you', type:'textarea', label:'妳站在這兩者之間的什麼位置？',
+        placeholder:'用業務工作者聽得懂的語言，處理她們真正卡住的內在議題' },
+    ]},
+
+  { id:'engines', nav:'商業模式', title:'三引擎商業模式設計',
+    subtitle:'一對一負責驗證方法論，線上課程負責規模化槓桿，企業內訓負責放大信任與單位報酬——三者互相餵養，不是三條獨立產品線。',
+    fields:[
+      { type:'sectionTitle', label:'引擎一・一對一／小班教練（信任驗證引擎）' },
+      { key:'e1_service', type:'text', label:'服務內容／形式', placeholder:'例：一對一深度陪伴、小班諮詢' },
+      { key:'e1_seed_count', type:'range', label:'種子客戶目標人數', min:3, max:12, step:1, def:6, unit:' 人' },
+      { key:'e1_pricing_mode', type:'radio', label:'定價模式',
+        options:['免費交換深度回饋','低於市場價測試','正式定價'] },
+      { key:'e1_price', type:'number', label:'預計定價（NT$）', placeholder:'' },
+      { type:'sectionTitle', label:'引擎二・線上課程／知識產品（規模化槓桿引擎）' },
+      { key:'e2_topic', type:'text', label:'聚焦主題（先解決哪一個具體卡點？）', placeholder:'例：害怕被拒絕、業績與自我價值過度綁定' },
+      { key:'e2_format', type:'radio', label:'產品形式',
+        options:['先導班／搶先體驗班','完整線上課程','知識產品包（工具包／範本）'] },
+      { key:'e2_price', type:'number', label:'預計定價（NT$）', placeholder:'' },
+      { type:'sectionTitle', label:'引擎三・企業內訓與公開班（信任放大與 B2B 引擎）' },
+      { key:'e3_industry', type:'text', label:'目標產業／企業窗口', placeholder:'例：直銷、零售、業務團隊管理相關產業' },
+      { key:'e3_format', type:'radio', label:'切入形式',
+        options:['單場短講','工作坊','正式內訓專案'] },
+      { key:'e3_price', type:'number', label:'預計定價／報價（NT$）', placeholder:'' },
+      { type:'sectionTitle', label:'飛輪效應' },
+      { key:'flywheel_notes', type:'textarea', label:'三個引擎之間，如何互相餵養、串接？',
+        placeholder:'例如：一對一的轉化故事成為課程與內訓的素材；內訓接觸到的 HR／業務同仁流向一對一或課程……' },
+    ]},
+
+  { id:'pricing', nav:'定價與獲客', title:'定價策略與早期獲客',
+    subtitle:'用「具備企業高階治理實戰背景的專業教練」這個稀缺參照系定價，而不是用一般心靈成長教練的行情自我壓低。',
+    fields:[
+      { key:'pricing_reference', type:'radio', label:'妳想用哪個參照系定價？',
+        options:['一般心靈成長教練行情','具企業高階治理背景的稀缺專業行情（建議）'] },
+      { key:'entry_offer', type:'text', label:'低摩擦力入門產品', placeholder:'例：一次性付費深度診斷會談' },
+      { type:'sectionTitle', label:'早期獲客渠道' },
+      { key:'acquisition_channels', type:'chips', label:'妳現有、成本趨近於零的自有資產（可多選）',
+        options:['她的極光既有追蹤者','LINE 社群','EMBA 同學網絡','過去客戶的口碑轉介'] },
+      { key:'acquisition_other', type:'text', label:'其他渠道（選填）', placeholder:'' },
+      { type:'staticHtml', html:`
+        <div class="warn-box"><span class="dot"></span><div><b style="color:#EBCE86;">雅芳直銷／業務網絡</b> 屬於現職公司的商業資源，不適合直接用來做個人品牌的獲客渠道。這個邊界會在下一步進一步確認。</div></div>
+      `},
+      { key:'confirm_boundary_pricing', type:'checkbox', label:'我理解並會避免使用現職客戶名單／直銷網絡作為個人品牌的獲客渠道' },
+    ]},
+
+  { id:'roadmap', nav:'時間軸與邊界', title:'分階段時間軸與風險邊界',
+    subtitle:'漸進式、本業為主的節奏，確保計畫可以真實執行，而不是另一個容易半途而廢的宏大願景。',
+    fields:[
+      { type:'sectionTitle', label:'第一至二個月・方法論命名與基礎建設' },
+      { key:'stage0_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'收斂榮格／NLP／薩提爾／希塔工具成一套框架，為方法論命名' },
+      { type:'sectionTitle', label:'第三至五個月・小規模一對一試點' },
+      { key:'stage1_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'邀請 5-8 位種子客戶，取得誠實回饋與轉化故事' },
+      { type:'sectionTitle', label:'第六至九個月・正式開放一對一，啟動課程設計' },
+      { key:'stage2_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'依種子客戶回饋調整方法論，開始測試企業內訓水溫' },
+      { type:'sectionTitle', label:'第九至十二個月・線上課程上線，切入企業內訓' },
+      { key:'stage3_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'先導班上線，主動接觸企業窗口' },
+      { type:'sectionTitle', label:'十二個月之後・檢視成果，決定投入強度' },
+      { key:'stage4_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'全面檢視三引擎驗證結果，決定下一階段投入比例' },
+      { type:'sectionTitle', label:'時間與角色邊界' },
+      { key:'weekly_time_cap', type:'range', label:'每週投入上限（小時）', min:1, max:15, step:1, def:5, unit:' 小時' },
+      { key:'boundary_1', type:'checkbox', label:'對外溝通時，清楚區隔「業務營運主管」與「個人教練／講師」身分' },
+      { key:'boundary_2', type:'checkbox', label:'不使用雅芳客戶名單、直銷夥伴網絡作為個人品牌獲客渠道' },
+      { key:'boundary_3', type:'checkbox', label:'已設定固定、可預期的時間箱（而非「有空再做」）' },
+      { key:'boundary_4', type:'checkbox', label:'了解並會遵守公司內部利益衝突相關規範' },
+    ]},
+
+  { id:'summary', nav:'總結' },
+];
+
+/* ---------------------------------------------------------
+   FIELD RENDERING
+--------------------------------------------------------- */
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+
+function renderField(field, container){
+  if(field.type === 'sectionTitle'){
+    const card = el('div','field-card');
+    const head = el('div','field-card-header');
+    head.appendChild(el('h3',null,field.label));
+    card.appendChild(head);
+    container.appendChild(card);
+    return card; // fields appended after this become children of `card`
+  }
+  if(field.type === 'staticHtml'){
+    container.appendChild(el('div', null, field.html));
+    return null;
+  }
+
+  const wrap = el('div','field');
+  if(field.label){
+    const lbl = el('label','flabel', field.label);
+    wrap.appendChild(lbl);
+  }
+  if(field.help) wrap.appendChild(el('div','help', field.help));
+
+  if(field.type === 'text' || field.type === 'number'){
+    const input = document.createElement('input');
+    input.type = field.type;
+    input.placeholder = field.placeholder || '';
+    input.value = getVal(field.key, '');
+    input.addEventListener('input', ()=>{ setVal(field.key, input.value); refreshSummaryIfVisible(); });
+    wrap.appendChild(input);
+  }
+  else if(field.type === 'textarea'){
+    const ta = document.createElement('textarea');
+    ta.placeholder = field.placeholder || '';
+    if(field.maxLength) ta.maxLength = field.maxLength;
+    ta.value = getVal(field.key, '');
+    let counter;
+    if(field.maxLength){ counter = el('div','counter'); }
+    ta.addEventListener('input', ()=>{
+      setVal(field.key, ta.value);
+      if(counter) counter.textContent = ta.value.length + ' / ' + field.maxLength;
+      refreshSummaryIfVisible();
+    });
+    wrap.appendChild(ta);
+    if(counter){ counter.textContent = ta.value.length + ' / ' + field.maxLength; wrap.appendChild(counter); }
+  }
+  else if(field.type === 'chips'){
+    const chips = el('div','chips');
+    const arr = getVal(field.key, []);
+    field.options.forEach(opt=>{
+      const chip = el('div', 'chip' + (arr.includes(opt) ? ' selected':''), opt);
+      chip.addEventListener('click', ()=>{
+        let cur = getVal(field.key, []).slice();
+        if(cur.includes(opt)) cur = cur.filter(o=>o!==opt); else cur.push(opt);
+        setVal(field.key, cur);
+        chip.classList.toggle('selected');
+        refreshSummaryIfVisible();
+      });
+      chips.appendChild(chip);
+    });
+    wrap.appendChild(chips);
+  }
+  else if(field.type === 'radio'){
+    const group = el('div','radio-group');
+    const current = getVal(field.key, '');
+    field.options.forEach((opt, i)=>{
+      const optRow = el('div','radio-option' + (current===opt ? ' selected':''));
+      const radio = document.createElement('input');
+      radio.type='radio'; radio.name=field.key; radio.checked = current===opt;
+      optRow.appendChild(radio);
+      optRow.appendChild(el('span',null,opt));
+      optRow.addEventListener('click', ()=>{
+        setVal(field.key, opt);
+        [...group.children].forEach(c=>{ c.classList.remove('selected'); c.querySelector('input').checked=false; });
+        optRow.classList.add('selected'); radio.checked = true;
+        refreshSummaryIfVisible();
+      });
+      group.appendChild(optRow);
+    });
+    wrap.appendChild(group);
+  }
+  else if(field.type === 'checkbox'){
+    const current = !!getVal(field.key, false);
+    const row = el('div','check-option' + (current ? ' selected':''));
+    const cb = document.createElement('input');
+    cb.type='checkbox'; cb.checked = current;
+    row.appendChild(cb);
+    row.appendChild(el('span',null,field.label));
+    row.addEventListener('click', (e)=>{
+      if(e.target.tagName !== 'INPUT') cb.checked = !cb.checked;
+      setVal(field.key, cb.checked);
+      row.classList.toggle('selected', cb.checked);
+      refreshSummaryIfVisible();
+    });
+    // checkbox fields render their own label inline, skip outer label
+    wrap.innerHTML=''; wrap.appendChild(row);
+  }
+  else if(field.type === 'range'){
+    const rf = el('div','range-field');
+    const input = document.createElement('input');
+    input.type='range'; input.min=field.min; input.max=field.max; input.step=field.step;
+    input.value = getVal(field.key, field.def);
+    const valLabel = el('div','range-value', input.value + (field.unit||''));
+    input.addEventListener('input', ()=>{
+      setVal(field.key, Number(input.value));
+      valLabel.textContent = input.value + (field.unit||'');
+      refreshSummaryIfVisible();
+    });
+    rf.appendChild(input); rf.appendChild(valLabel);
+    wrap.appendChild(rf);
+    if(getVal(field.key, undefined) === undefined) setVal(field.key, field.def);
+  }
+
+  container.appendChild(wrap);
+  return null;
+}
+
+function renderStepFields(step, host){
+  let activeCard = null;
+  step.fields.forEach(field=>{
+    if(field.type === 'sectionTitle'){
+      activeCard = renderField(field, host);
+    } else if(field.type === 'staticHtml'){
+      renderField(field, activeCard || host);
+    } else {
+      renderField(field, activeCard || host);
+    }
+  });
+}
+
+/* ---------------------------------------------------------
+   NAVIGATION
+--------------------------------------------------------- */
+let currentIndex = 0;
+
+function stepCompleteness(step){
+  if(!step.fields) return 0;
+  const relevant = step.fields.filter(f=>f.key);
+  if(relevant.length===0) return 0;
+  const filled = relevant.filter(f=>{
+    const v = state[f.key];
+    if(Array.isArray(v)) return v.length>0;
+    if(typeof v === 'boolean') return v===true;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  });
+  return filled.length / relevant.length;
+}
+
+function renderSidebar(){
+  const ul = document.getElementById('sideSteps');
+  ul.innerHTML='';
+  const formSteps = STEPS.filter(s=>s.fields);
+  let totalDone = 0;
+  STEPS.forEach((step, i)=>{
+    const done = step.fields ? stepCompleteness(step) >= 0.6 : false;
+    if(done) totalDone++;
+    const li = el('li','side-step' + (i===currentIndex?' active':'') + (done && i!==currentIndex ? ' done':''));
+    const num = el('div','num', '<span>'+ (i) +'</span>');
+    li.appendChild(num);
+    li.appendChild(el('div',null, step.id==='intro' ? '起點' : (step.id==='summary' ? '總結' : step.nav)));
+    li.addEventListener('click', ()=> goTo(i));
+    ul.appendChild(li);
+  });
+  const pct = Math.round((totalDone/formSteps.length)*100);
+  document.getElementById('progressFillSide').style.width = pct + '%';
+  document.getElementById('progressLabelSide').textContent = pct===0 ? '尚未開始' : (pct===100 ? '已完成整套工作坊' : '完成度 ' + pct + '%');
+  document.getElementById('pctLabel').textContent = Math.round((currentIndex/(STEPS.length-1))*100) + '%';
+  document.getElementById('crumbTitle').textContent = STEPS[currentIndex].id==='intro' ? '起點' : (STEPS[currentIndex].id==='summary' ? '總結' : STEPS[currentIndex].nav);
+}
+
+function goTo(i){
+  currentIndex = Math.max(0, Math.min(STEPS.length-1, i));
+  renderSidebar();
+  renderContent();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderContent(){
+  const content = document.getElementById('content');
+  content.innerHTML='';
+  const step = STEPS[currentIndex];
+
+  if(step.id === 'intro'){ renderIntro(content); return; }
+  if(step.id === 'summary'){ renderSummary(content); return; }
+
+  const panel = el('div','step-panel');
+  const header = el('div','step-header');
+  header.appendChild(el('div','eyebrow', 'STEP ' + currentIndex + ' / ' + (STEPS.length-2)));
+  header.appendChild(el('h2', null, step.title));
+  header.appendChild(el('p', null, step.subtitle));
+  panel.appendChild(header);
+
+  renderStepFields(step, panel);
+
+  const actions = el('div','actions-row');
+  const backBtn = el('button','btn btn-ghost','← 上一步');
+  backBtn.addEventListener('click', ()=> goTo(currentIndex-1));
+  const nextBtn = el('button','btn btn-primary', currentIndex === STEPS.length-2 ? '完成，查看總結 →' : '下一步 →');
+  nextBtn.addEventListener('click', ()=> goTo(currentIndex+1));
+  actions.appendChild(backBtn);
+  actions.appendChild(nextBtn);
+  panel.appendChild(actions);
+
+  content.appendChild(panel);
+}
+
+/* ---------------------------------------------------------
+   INTRO
+--------------------------------------------------------- */
+function renderIntro(content){
+  const wrap = el('div', null);
+  wrap.id = 'introStep';
+
+  const hero = el('div','hero');
+  const copy = el('div','hero-copy');
+  copy.appendChild(el('div','eyebrow','HER AURORA · REPOSITIONING LAB'));
+  copy.appendChild(el('h1', null, '個人品牌重新定位<br>× 商業模式設計工作坊'));
+  copy.appendChild(el('p','sub','從稀缺資產交集出發，重新校準妳的利基市場，設計不依賴流量規模的第二收入曲線。'));
+  const meta = el('div','meta-row');
+  meta.innerHTML = `
+    <span>客戶　<b>黃 Ellie ｜ 台灣雅芳業務營運處處長</b></span>
+    <span>版本　<b>重新定位工作坊</b></span>
+    <span>日期　<b>2026 年 7 月</b></span>
+  `;
+  copy.appendChild(meta);
+  const startBtn = el('button','btn btn-primary btn-lg','開始重新定位 →');
+  startBtn.addEventListener('click', ()=> goTo(1));
+  copy.appendChild(startBtn);
+  hero.appendChild(copy);
+
+  const art = el('div','hero-art');
+  art.innerHTML = HERO_SVG;
+  hero.appendChild(art);
+
+  wrap.appendChild(hero);
+
+  const recap = document.createElement('details');
+  recap.className = 'recap';
+  recap.innerHTML = `
+    <summary>回顧妳的舊版定位規劃 <span class="arrow">›</span></summary>
+    <p class="lead">在開始之前，先重新看一眼過去那份規劃裡最核心的判斷——這套工作坊會從這裡出發，帶妳確認哪裡要延續、哪裡要調整。</p>
+    <div class="recap-grid">
+      <div class="recap-item"><h4>品牌</h4><p>她的極光 Her Aurora——內容系統、視覺識別、五代理人內容生產架構已建立，但尚未轉化為現金流。</p></div>
+      <div class="recap-item"><h4>稀缺資產交集</h4><p>十六年外商直銷業務治理實戰（直銷、電銷、門市、訓練培訓、業務分析、全通路，六個團隊）× 榮格心理學、NLP、薩提爾模式、希塔療癒的深度內在工作訓練。</p></div>
+      <div class="recap-item"><h4>舊命題問題</h4><p>停留在「女性成長／心靈療癒」高度飽和的類別語彙裡，與同類創作者共享框架，難以被市場辨識出差異。</p></div>
+      <div class="recap-item"><h4>提出的新命題</h4><p>「業績心理學」／「業務身心整合」——業績卡關往往是內在議題投射在業務行為上的結果，妳能同時診斷內在議題與業務系統缺口。</p></div>
+      <div class="recap-item"><h4>三引擎商業模式</h4><p>一對一／小班教練（信任驗證）→ 線上課程／知識產品（規模化槓桿）→ 企業內訓與公開班（信任放大與 B2B），三者互相餵養。</p></div>
+      <div class="recap-item"><h4>角色邊界</h4><p>雅芳現職的客戶名單、直銷網絡不適合作為個人品牌獲客渠道；需清楚區隔「業務主管」與「個人教練」身分。</p></div>
+    </div>
+    <div class="recap-quote">「這次重新定位的核心命題很清楚：妳擁有的不是一般網紅或心靈老師的資產組合，而是這兩者極少同時存在於同一個人身上的交集。」</div>
+  `;
+  wrap.appendChild(recap);
+
+  const howto = el('div','field-card');
+  const hh = el('div','field-card-header');
+  hh.appendChild(el('h3',null,'這套工作坊怎麼用'));
+  howto.appendChild(hh);
+  howto.appendChild(el('p',null,'接下來會走過七個階段：回顧過去、現在盤點、利基市場重新定位、目標客群、三引擎商業模式、定價與獲客、時間軸與風險邊界。每一步都會自動儲存在這個瀏覽器裡，妳可以隨時關閉分次填寫，回來時進度會保留。走完之後，會為妳生成一張完整的「品牌定位與商業模式卡」，可以下載或列印。'));
+  wrap.appendChild(howto);
+
+  content.appendChild(wrap);
+}
+
+/* ---------------------------------------------------------
+   SUMMARY
+--------------------------------------------------------- */
+function refreshSummaryIfVisible(){ /* no-op: summary recomputed on nav */ }
+
+function textOr(key, empty){
+  const v = getVal(key, '');
+  if(Array.isArray(v)) return v.length ? v.join('、') : empty;
+  if(typeof v === 'boolean') return v ? '已確認' : empty;
+  return (v && String(v).trim()!=='') ? v : empty;
+}
+
+function summaryItem(title, key){
+  const box = el('div','summary-item');
+  box.appendChild(el('h5',null,title));
+  const val = textOr(key, '（尚未填寫）');
+  const p = el('p', val === '（尚未填寫）' ? 'empty' : null, val);
+  box.appendChild(p);
+  return box;
+}
+
+function renderSummary(content){
+  const wrap = el('div', null);
+  const header = el('div','step-header');
+  header.appendChild(el('div','eyebrow','HER AURORA · YOUR CANVAS'));
+  header.appendChild(el('h2',null,'妳的品牌定位與商業模式卡'));
+  header.appendChild(el('p',null,'這是根據妳剛才每一步的回答，自動整理出的定位與商業模式摘要。可以隨時回到前面的步驟調整，這裡會即時更新。'));
+  wrap.appendChild(header);
+
+  // 1. 品牌命題
+  const s1 = el('div','summary-section');
+  s1.appendChild(el('h3',null,'<span class="idx">01</span> 品牌命題'));
+  const c1 = el('div','summary-card');
+  const g1 = el('div','summary-grid');
+  g1.appendChild(summaryItem('舊命題','old_positioning'));
+  g1.appendChild(summaryItem('新命題','new_positioning'));
+  g1.appendChild(summaryItem('30 字電梯簡報','elevator_pitch'));
+  g1.appendChild(summaryItem('要解決的問題','problem_to_solve'));
+  g1.appendChild(summaryItem('妳的身分／方法論命名','identity_name'));
+  c1.appendChild(g1);
+  s1.appendChild(c1);
+  wrap.appendChild(s1);
+
+  // 2. 稀缺資產交集
+  const s2 = el('div','summary-section');
+  s2.appendChild(el('h3',null,'<span class="idx">02</span> 稀缺資產交集'));
+  const c2 = el('div','summary-card');
+  const g2 = el('div','summary-grid');
+  g2.appendChild(summaryItem('實戰年資','years_experience'));
+  g2.appendChild(summaryItem('帶領團隊／職能','teams_led'));
+  g2.appendChild(summaryItem('內在工作訓練','inner_work'));
+  g2.appendChild(summaryItem('稀缺分數','scarcity_score'));
+  const inter = el('div','summary-item');
+  inter.style.gridColumn = '1 / -1';
+  inter.appendChild(el('h5',null,'別人拿不走的事'));
+  const interVal = textOr('intersection','（尚未填寫）');
+  inter.appendChild(el('p', interVal==='（尚未填寫）'?'empty':null, interVal));
+  g2.appendChild(inter);
+  c2.appendChild(g2);
+  s2.appendChild(c2);
+  wrap.appendChild(s2);
+
+  // 3. 目標客群
+  const s3 = el('div','summary-section');
+  s3.appendChild(el('h3',null,'<span class="idx">03</span> 目標客群'));
+  const c3 = el('div','summary-card');
+  const g3 = el('div','summary-grid');
+  const ageMin = textOr('core_age_min','—'); const ageMax = textOr('core_age_max','—');
+  const ageBox = el('div','summary-item'); ageBox.appendChild(el('h5',null,'核心客群年齡'));
+  ageBox.appendChild(el('p', null, (ageMin==='—'&&ageMax==='—') ? '（尚未填寫）' : (ageMin+' - '+ageMax+' 歲')));
+  g3.appendChild(ageBox);
+  g3.appendChild(summaryItem('核心產業／角色','core_industry'));
+  g3.appendChild(summaryItem('核心痛點','core_pain'));
+  g3.appendChild(summaryItem('外圈客群','outer_desc'));
+  g3.appendChild(summaryItem('妳的差異化位置','diff_you'));
+  c3.appendChild(g3);
+  s3.appendChild(c3);
+  wrap.appendChild(s3);
+
+  // 4. 三引擎
+  const s4 = el('div','summary-section');
+  s4.appendChild(el('h3',null,'<span class="idx">04</span> 三引擎商業模式'));
+  const c4 = el('div','summary-card');
+  const engines = el('div','summary-engines');
+  const e1 = el('div','engine-mini');
+  e1.innerHTML = `<h6>引擎一・一對一／小班教練</h6>
+    <p>服務：${textOr('e1_service','—')}</p>
+    <p>種子客戶：${textOr('e1_seed_count','—')} 人</p>
+    <p>定價模式：${textOr('e1_pricing_mode','—')}</p>
+    <p>定價：${textOr('e1_price','—')}</p>`;
+  const e2 = el('div','engine-mini');
+  e2.innerHTML = `<h6>引擎二・線上課程</h6>
+    <p>主題：${textOr('e2_topic','—')}</p>
+    <p>形式：${textOr('e2_format','—')}</p>
+    <p>定價：${textOr('e2_price','—')}</p>`;
+  const e3 = el('div','engine-mini');
+  e3.innerHTML = `<h6>引擎三・企業內訓</h6>
+    <p>目標產業：${textOr('e3_industry','—')}</p>
+    <p>形式：${textOr('e3_format','—')}</p>
+    <p>報價：${textOr('e3_price','—')}</p>`;
+  engines.appendChild(e1); engines.appendChild(e2); engines.appendChild(e3);
+  c4.appendChild(engines);
+  const flyBox = el('div','summary-item'); flyBox.style.marginTop='16px';
+  flyBox.appendChild(el('h5',null,'飛輪效應'));
+  const flyVal = textOr('flywheel_notes','（尚未填寫）');
+  flyBox.appendChild(el('p', flyVal==='（尚未填寫）'?'empty':null, flyVal));
+  c4.appendChild(flyBox);
+  s4.appendChild(c4);
+  wrap.appendChild(s4);
+
+  // 5. 定價與獲客
+  const s5 = el('div','summary-section');
+  s5.appendChild(el('h3',null,'<span class="idx">05</span> 定價與早期獲客'));
+  const c5 = el('div','summary-card');
+  const g5 = el('div','summary-grid');
+  g5.appendChild(summaryItem('定價參照系','pricing_reference'));
+  g5.appendChild(summaryItem('低摩擦力入門產品','entry_offer'));
+  g5.appendChild(summaryItem('獲客渠道','acquisition_channels'));
+  g5.appendChild(summaryItem('邊界確認','confirm_boundary_pricing'));
+  c5.appendChild(g5);
+  s5.appendChild(c5);
+  wrap.appendChild(s5);
+
+  // 6. 時間軸與邊界
+  const s6 = el('div','summary-section');
+  s6.appendChild(el('h3',null,'<span class="idx">06</span> 時間軸與風險邊界'));
+  const c6 = el('div','summary-card');
+  const g6 = el('div','summary-grid');
+  g6.appendChild(summaryItem('第一至二月','stage0_notes'));
+  g6.appendChild(summaryItem('第三至五月','stage1_notes'));
+  g6.appendChild(summaryItem('第六至九月','stage2_notes'));
+  g6.appendChild(summaryItem('第九至十二月','stage3_notes'));
+  g6.appendChild(summaryItem('十二月之後','stage4_notes'));
+  g6.appendChild(summaryItem('每週投入上限','weekly_time_cap'));
+  c6.appendChild(g6);
+  const boundaries = el('div','summary-item'); boundaries.style.marginTop='16px';
+  boundaries.appendChild(el('h5',null,'角色邊界檢核'));
+  const bList = ['boundary_1','boundary_2','boundary_3','boundary_4'].map(k=> getVal(k,false)).filter(Boolean).length;
+  boundaries.appendChild(el('p', null, bList + ' / 4 項已確認'));
+  c6.appendChild(boundaries);
+  s6.appendChild(c6);
+  wrap.appendChild(s6);
+
+  const actions = el('div','final-actions');
+  const backBtn = el('button','btn btn-ghost','← 回到上一步');
+  backBtn.addEventListener('click', ()=> goTo(currentIndex-1));
+  const dlBtn = el('button','btn btn-primary','下載摘要（.txt）');
+  dlBtn.addEventListener('click', downloadSummary);
+  const printBtn = el('button','btn btn-ghost','列印 / 存成 PDF');
+  printBtn.addEventListener('click', ()=> window.print());
+  const resetBtn = el('button','btn btn-ghost','重新開始整套工作坊');
+  resetBtn.style.borderColor = '#4A3221'; resetBtn.style.color = '#E0B79A';
+  resetBtn.addEventListener('click', ()=>{
+    if(confirm('確定要清空所有已填寫的內容，重新開始嗎？此動作無法復原。')){
+      localStorage.removeItem(STORAGE_KEY); state = {}; goTo(0);
+    }
+  });
+  actions.appendChild(backBtn); actions.appendChild(dlBtn); actions.appendChild(printBtn); actions.appendChild(resetBtn);
+  wrap.appendChild(actions);
+
+  const sig = el('footer','sig','HER AURORA · 個人品牌重新定位與商業模式規劃工作坊　撰寫對象　黃 Ellie｜台灣雅芳業務營運處處長');
+  wrap.appendChild(sig);
+
+  content.appendChild(wrap);
+}
+
+function downloadSummary(){
+  const lines = [];
+  lines.push('HER AURORA — 個人品牌重新定位與商業模式規劃');
+  lines.push('客戶：黃 Ellie｜台灣雅芳業務營運處處長');
+  lines.push('生成日期：' + new Date().toLocaleDateString('zh-TW'));
+  lines.push('='.repeat(50));
+
+  lines.push('\n【一、品牌命題】');
+  lines.push('舊命題：' + textOr('old_positioning','（未填寫）'));
+  lines.push('新命題：' + textOr('new_positioning','（未填寫）'));
+  lines.push('30字電梯簡報：' + textOr('elevator_pitch','（未填寫）'));
+  lines.push('要解決的問題：' + textOr('problem_to_solve','（未填寫）'));
+  lines.push('身分／方法論命名：' + textOr('identity_name','（未填寫）'));
+
+  lines.push('\n【二、稀缺資產交集】');
+  lines.push('實戰年資：' + textOr('years_experience','（未填寫）'));
+  lines.push('帶領團隊／職能：' + textOr('teams_led','（未填寫）'));
+  lines.push('具體成果：' + textOr('achievements','（未填寫）'));
+  lines.push('內在工作訓練：' + textOr('inner_work','（未填寫）'));
+  lines.push('別人拿不走的事：' + textOr('intersection','（未填寫）'));
+  lines.push('稀缺分數：' + textOr('scarcity_score','（未填寫）') + ' / 10');
+
+  lines.push('\n【三、目標客群】');
+  lines.push('核心客群年齡：' + textOr('core_age_min','—') + ' - ' + textOr('core_age_max','—'));
+  lines.push('核心產業／角色：' + textOr('core_industry','（未填寫）'));
+  lines.push('核心痛點：' + textOr('core_pain','（未填寫）'));
+  lines.push('外圈客群：' + textOr('outer_desc','（未填寫）'));
+  lines.push('差異化位置：' + textOr('diff_you','（未填寫）'));
+
+  lines.push('\n【四、三引擎商業模式】');
+  lines.push('引擎一（一對一／小班教練）－ 服務：' + textOr('e1_service','—') + '｜種子客戶：' + textOr('e1_seed_count','—') + '人｜定價模式：' + textOr('e1_pricing_mode','—') + '｜定價：' + textOr('e1_price','—'));
+  lines.push('引擎二（線上課程）－ 主題：' + textOr('e2_topic','—') + '｜形式：' + textOr('e2_format','—') + '｜定價：' + textOr('e2_price','—'));
+  lines.push('引擎三（企業內訓）－ 目標產業：' + textOr('e3_industry','—') + '｜形式：' + textOr('e3_format','—') + '｜報價：' + textOr('e3_price','—'));
+  lines.push('飛輪效應：' + textOr('flywheel_notes','（未填寫）'));
+
+  lines.push('\n【五、定價與早期獲客】');
+  lines.push('定價參照系：' + textOr('pricing_reference','（未填寫）'));
+  lines.push('低摩擦力入門產品：' + textOr('entry_offer','（未填寫）'));
+  lines.push('獲客渠道：' + textOr('acquisition_channels','（未填寫）'));
+
+  lines.push('\n【六、時間軸與風險邊界】');
+  lines.push('第一至二月：' + textOr('stage0_notes','（未填寫）'));
+  lines.push('第三至五月：' + textOr('stage1_notes','（未填寫）'));
+  lines.push('第六至九月：' + textOr('stage2_notes','（未填寫）'));
+  lines.push('第九至十二月：' + textOr('stage3_notes','（未填寫）'));
+  lines.push('十二月之後：' + textOr('stage4_notes','（未填寫）'));
+  lines.push('每週投入上限：' + textOr('weekly_time_cap','（未填寫）') + ' 小時');
+
+  const blob = new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Her_Aurora_重新定位摘要_' + new Date().toISOString().slice(0,10) + '.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ---------------------------------------------------------
+   HERO SVG — 女性肖像 + 認證徽章裝飾
+--------------------------------------------------------- */
+const HERO_SVG = `
+<svg viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#CBA24B" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#CBA24B" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#CBA24B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B7238"/>
+      <stop offset="100%" stop-color="#5B4A22"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0D9A0"/>
+      <stop offset="100%" stop-color="#D9B872"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9CE8E"/>
+      <stop offset="100%" stop-color="#B9903F"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="300" cy="260" r="260" fill="url(#glow)"/>
+
+  <!-- ID card frame -->
+  <rect x="190" y="30" width="220" height="460" rx="20" fill="none" stroke="#CBA24B" stroke-width="1.2" opacity="0.55"/>
+  <rect x="200" y="40" width="200" height="440" rx="16" fill="none" stroke="#CBA24B" stroke-width="1" opacity="0.28"/>
+
+  <!-- dashed connectors -->
+  <g stroke="#CBA24B" stroke-width="1" stroke-dasharray="3 5" opacity="0.5">
+    <line x1="132" y1="150" x2="200" y2="180"/>
+    <line x1="117" y1="368" x2="205" y2="360"/>
+    <line x1="468" y1="150" x2="400" y2="180"/>
+    <line x1="483" y1="335" x2="400" y2="330"/>
+    <line x1="430" y1="452" x2="380" y2="430"/>
+  </g>
+
+  <!-- bottom platform glow -->
+  <ellipse cx="300" cy="560" rx="150" ry="16" fill="#CBA24B" opacity="0.13"/>
+
+  <!-- hair -->
+  <ellipse cx="300" cy="170" rx="60" ry="70" fill="url(#hairGrad)"/>
+  <circle cx="300" cy="112" r="15" fill="url(#hairGrad)"/>
+
+  <!-- head -->
+  <ellipse cx="300" cy="176" rx="45" ry="51" fill="url(#skinGrad)"/>
+
+  <!-- neck -->
+  <rect x="284" y="215" width="32" height="34" fill="url(#skinGrad)"/>
+
+  <!-- shoulders / blazer -->
+  <path d="M213 472 L233 268 Q300 238 367 268 L387 472 Z" fill="url(#suitGrad)"/>
+  <path d="M284 268 L300 322" stroke="#0E2E27" stroke-width="1.6" opacity="0.45"/>
+  <path d="M316 268 L300 322" stroke="#0E2E27" stroke-width="1.6" opacity="0.45"/>
+
+  <!-- badge 1: shield-check (top-left) -->
+  <g transform="translate(100,140)">
+    <circle r="32" fill="#0E2E27" stroke="#CBA24B" stroke-width="1.6"/>
+    <path d="M0,-11 L9,-7 L9,2 C9,7 4,10 0,11 C-4,10 -9,7 -9,2 L-9,-7 Z" fill="none" stroke="#EBCE86" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M-4,0 L-1,3 L5,-4" fill="none" stroke="#EBCE86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="100" y="188" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" letter-spacing="1.5" fill="#CBA24B">已驗證</text>
+
+  <!-- badge 2: partnership rings (mid-left) -->
+  <g transform="translate(85,360)">
+    <circle r="32" fill="#0E2E27" stroke="#CBA24B" stroke-width="1.6"/>
+    <circle cx="-6" cy="0" r="8" fill="none" stroke="#EBCE86" stroke-width="1.8"/>
+    <circle cx="6" cy="0" r="8" fill="none" stroke="#EBCE86" stroke-width="1.8"/>
+  </g>
+  <text x="85" y="408" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" letter-spacing="1.5" fill="#CBA24B">信任夥伴</text>
+
+  <!-- badge 3: megaphone (top-right) -->
+  <g transform="translate(500,140)">
+    <circle r="32" fill="#0E2E27" stroke="#CBA24B" stroke-width="1.6"/>
+    <polygon points="-9,-3 -2,-3 6,-9 6,9 -2,3 -9,3" fill="none" stroke="#EBCE86" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="-12" y="-3" width="3" height="6" fill="#EBCE86"/>
+    <path d="M9,-6 Q14,0 9,6" fill="none" stroke="#EBCE86" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M11,-9 Q18,0 11,9" fill="none" stroke="#EBCE86" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="500" y="188" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" letter-spacing="1.5" fill="#CBA24B">口碑擴散</text>
+
+  <!-- badge 4: growth arrow (mid-right) -->
+  <g transform="translate(515,325)">
+    <circle r="32" fill="#0E2E27" stroke="#CBA24B" stroke-width="1.6"/>
+    <polyline points="-10,7 -2,-1 3,3 10,-8" fill="none" stroke="#EBCE86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="10,-8 3,-7 9,-1" fill="#EBCE86"/>
+  </g>
+  <text x="515" y="373" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" letter-spacing="1.5" fill="#CBA24B">業績成長</text>
+
+  <!-- badge 5: star (bottom-right) -->
+  <g transform="translate(430,452)">
+    <circle r="32" fill="#0E2E27" stroke="#CBA24B" stroke-width="1.6"/>
+    <path d="M0,-10 L2.9,-3.5 L9.5,-3.1 L4.3,1.6 L6,8.5 L0,4.8 L-6,8.5 L-4.3,1.6 L-9.5,-3.1 L-2.9,-3.5 Z" fill="none" stroke="#EBCE86" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+  <text x="430" y="500" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" letter-spacing="1.5" fill="#CBA24B">卓越見證</text>
+</svg>
+`;
+
+/* ---------------------------------------------------------
+   INIT
+--------------------------------------------------------- */
+goTo(0);
+</script>
+</body>
+</html>
