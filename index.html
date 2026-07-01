@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HER AURORA · 個人品牌重新定位與商業模式工作坊</title>
+<title>個人品牌重新定位與商業模式設計工作坊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -104,23 +104,6 @@
   .meta-row span b{color:var(--text-soft);font-weight:500;}
   .hero-art{width:100%;}
   .hero-art svg{width:100%;height:auto;display:block;}
-
-  .recap{
-    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-    padding:26px 28px;margin-bottom:34px;
-  }
-  .recap summary{cursor:pointer;font-family:var(--serif);font-size:20px;color:var(--gold-bright);font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;}
-  .recap summary::-webkit-details-marker{display:none;}
-  .recap summary .arrow{font-family:var(--mono);color:var(--gold);transition:transform .2s;}
-  .recap[open] summary .arrow{transform:rotate(90deg);}
-  .recap p.lead{color:var(--text-mute);font-size:13.5px;margin:6px 0 0;}
-  .recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-top:20px;}
-  .recap-item h4{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;color:var(--gold);margin:0 0 6px;text-transform:uppercase;}
-  .recap-item p{margin:0;font-size:14px;color:var(--text-soft);}
-  .recap-quote{
-    margin-top:20px;padding:14px 18px;border-left:3px solid var(--gold);
-    background:rgba(203,162,75,.07);font-style:italic;color:var(--text-soft);font-size:14px;border-radius:0 8px 8px 0;
-  }
 
   /* ---------- Step header ---------- */
   .step-header{margin-bottom:30px;}
@@ -235,7 +218,7 @@
 
   @media print{
     body{background:#fff;color:#1a1a1a;}
-    .sidebar,.topbar,.actions-row,.final-actions,#introStep,.recap summary .arrow{display:none !important;}
+    .sidebar,.topbar,.actions-row,.final-actions,#introStep{display:none !important;}
     .content{max-width:100%;padding:0;}
     .summary-card,.field-card{background:#fff;border-color:#ccc;}
     .summary-item p,.field-card-header h3,.summary-section h3{color:#1a1a1a;}
@@ -246,7 +229,7 @@
     .sidebar{display:none;}
     .content{padding:30px 20px 70px;}
     .hero{grid-template-columns:1fr;}
-    .row2,.recap-grid{grid-template-columns:1fr;}
+    .row2{grid-template-columns:1fr;}
     .summary-engines{grid-template-columns:1fr;}
     .topbar{padding:14px 20px;}
   }
@@ -260,8 +243,8 @@
     <div class="side-brand">
       <svg class="mark" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="#CBA24B" stroke-width="1.4"/><path d="M30 14 L38 20 L38 32 C38 40 34 45 30 47 C26 45 22 40 22 32 L22 20 Z" fill="none" stroke="#CBA24B" stroke-width="1.6"/><path d="M24 30 L28 35 L37 22" fill="none" stroke="#EBCE86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div>
-        <div class="wordmark">HER AURORA</div>
-        <div class="tagline" style="font-size:12.5px;">重新定位工作坊</div>
+        <div class="wordmark">POSITIONING COMPASS</div>
+        <div class="tagline" style="font-size:12.5px;">個人品牌重新定位工作坊</div>
       </div>
     </div>
     <div class="side-divider"></div>
@@ -275,7 +258,7 @@
   <!-- ============ MAIN ============ -->
   <main class="main">
     <div class="topbar">
-      <div class="crumb">HER AURORA · REPOSITIONING LAB — <b id="crumbTitle">起點</b></div>
+      <div class="crumb">POSITIONING COMPASS — <b id="crumbTitle">起點</b></div>
       <div class="pct" id="pctLabel">0%</div>
     </div>
 
@@ -285,11 +268,11 @@
 
 <script>
 /* =========================================================
-   HER AURORA — 個人品牌重新定位與商業模式工作坊
+   POSITIONING COMPASS — 個人品牌重新定位與商業模式工作坊
    Vanilla JS, single file, localStorage persistence
    ========================================================= */
 
-const STORAGE_KEY = 'herAuroraReposition_v1';
+const STORAGE_KEY = 'positioningCompass_v1';
 let state = {};
 try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e){ state = {}; }
 
@@ -303,139 +286,143 @@ function getVal(key, fallback){ return (state[key] === undefined || state[key] =
 const STEPS = [
   { id:'intro', nav:'起點' },
 
-  { id:'past', nav:'回顧過去', title:'回顧過去：妳的品牌資產盤點',
-    subtitle:'先誠實盤點「她的極光」過去累積了什麼、又卡在哪裡——重新定位不是推翻過去，而是從已有的資產裡，找出真正值得放大的部分。',
+  { id:'past', nav:'回顧過去', title:'回顧過去：你的品牌資產盤點',
+    subtitle:'重新定位不是推翻過去，而是誠實盤點你已經累積了什麼、又卡在哪裡——從已有的資產裡，找出真正值得放大的部分。以下問題沒有標準答案，寫下你自己的真實經驗即可。',
     fields:[
-      { type:'staticHtml', html:`
-        <div class="recap-quote">「過去妳投入了大量心力打造『她的極光』的內容系統、視覺識別與五代理人內容生產架構，但這些都還停留在內容資產與品牌雛形的階段，尚未轉化為實際的商業模式與現金流。」——摘自妳的舊版規劃</div>
-      `},
-      { type:'sectionTitle', label:'舊資產盤點' },
-      { key:'assets_built', type:'chips', label:'過去投入心力打造的資產有哪些？（可多選）',
-        options:['她的極光內容系統','視覺識別／品牌形象','五代理人內容生產架構','社群追蹤者與 LINE 社群','EMBA 同學人脈網絡'] },
-      { key:'assets_other', type:'text', label:'其他資產（選填）', placeholder:'還有什麼是妳已經擁有、但還沒被說出來的？' },
-      { key:'assets_value', type:'textarea', label:'這些資產目前為妳帶來了什麼？',
-        placeholder:'例如：一定的知名度與信任感，但尚未轉化為穩定收入……' },
+      { type:'sectionTitle', label:'你曾經投入的資產' },
+      { key:'past_assets', type:'chips', label:'回顧過去，你曾經花心力打造或累積了哪些東西？（可多選）',
+        options:['內容或作品（文章、影片、課程、著作等）','個人品牌或視覺識別','社群追蹤者或會員名單','人脈網絡（同學、同業、社團）','過去客戶或學員的口碑','專業證照或資格','其他人給過你的正面回饋或肯定'] },
+      { key:'past_assets_other', type:'text', label:'還有其他你想到、但還沒被說出來的資產嗎？（選填）', placeholder:'寫下任何你覺得算是資產的東西' },
+      { key:'past_assets_value', type:'textarea', label:'這些資產目前為你帶來了什麼？又還沒轉化成什麼？',
+        placeholder:'例如：讓我有一定的知名度與信任感，但還沒有變成穩定的收入……' },
       { type:'sectionTitle', label:'卡住的原因' },
-      { key:'stuck_reason', type:'radio', label:'過去的定位，最主要卡在哪裡？',
-        options:['品牌語彙與同類創作者重疊，難以被市場辨識','「女性成長／心靈療癒」類別已高度飽和','內容深度足夠，但缺乏具體的商業轉化路徑','命題太抽象，難以在三十秒內說清楚','其他'] },
-      { key:'stuck_reason_other', type:'text', label:'若選了「其他」，請說明', placeholder:'選填' },
-      { key:'keep_most', type:'textarea', label:'舊定位裡，妳最想保留、捨不得丟掉的部分是什麼？',
-        placeholder:'例如：對榮格、NLP、薩提爾與東方哲學的內在工作深度……' },
+      { key:'past_stuck_reason', type:'radio', label:'回想過去的方向或定位，你覺得最主要卡在哪裡？',
+        options:['我的定位和很多同類型的人太像，難以被分辨出差異','我所在的領域已經非常擁擠、競爭激烈','我的專業或內容夠深，但缺乏具體能變現的商業模式','我的定位太抽象，很難在三十秒內讓別人聽懂我在做什麼','我還沒有真正想清楚自己要做什麼','其他'] },
+      { key:'past_stuck_reason_other', type:'text', label:'若選了「其他」，請簡單說明', placeholder:'選填' },
+      { key:'past_keep', type:'textarea', label:'如果只能留下一樣過去累積的東西，你最捨不得丟掉的是什麼？為什麼？',
+        placeholder:'寫下讓你覺得「這才是我」的那個部分' },
+      { key:'past_regret', type:'textarea', label:'回頭看，有沒有哪個過去的決定，如果重來一次，你會做得不一樣？',
+        placeholder:'選填——這個答案裡，通常藏著很重要的線索' },
     ]},
 
-  { id:'present', nav:'現在盤點', title:'現在盤點：妳的稀缺資產交集',
-    subtitle:'妳擁有的不是一般網紅或心靈老師的資產組合，而是十六年外商直銷業務治理實戰，疊加上深度內在工作訓練——這個交集，很少同時存在於同一個人身上。',
+  { id:'present', nav:'現在盤點', title:'現在盤點：找出你的稀缺資產交集',
+    subtitle:'真正稀缺、難以被複製的定位，通常來自兩個（以上）世界疊加在同一個人身上，而不是單一專長。這一步，帶你找出這個交集。',
     fields:[
-      { type:'sectionTitle', label:'業務／管理實戰' },
-      { key:'years_experience', type:'number', label:'業務／管理實戰年資（年）', placeholder:'16' },
-      { key:'teams_led', type:'text', label:'妳曾經／目前帶領過的團隊或職能',
-        placeholder:'例如：直銷、電銷、門市、訓練培訓、業務分析、全通路開發' },
-      { key:'achievements', type:'textarea', label:'具體達成過、可以被驗證的成果',
-        placeholder:'業績目標達成、組織轉型推動、跨國提案……' },
-      { type:'sectionTitle', label:'內在工作訓練' },
-      { key:'inner_work', type:'chips', label:'妳長期投入的內在功夫（可多選）',
-        options:['榮格心理學','NLP','薩提爾模式','希塔療癒','東方哲學（金剛經／心經／莊子）'] },
-      { key:'inner_work_other', type:'text', label:'其他內在工作（選填）', placeholder:'' },
+      { type:'sectionTitle', label:'第一個世界：你的主要實戰／專業經歷' },
+      { key:'experience_years', type:'number', label:'在你最主要的專業領域，你已經累積了幾年的實戰經驗？', placeholder:'例：10' },
+      { key:'experience_roles', type:'text', label:'你曾經／目前擔任過哪些角色或職能？', placeholder:'例如：業務、行銷、教學、管理、設計、研發……' },
+      { key:'experience_achieve', type:'textarea', label:'在這個領域，你有哪些具體、可被驗證的成果？',
+        placeholder:'業績數字、獲獎、完成的專案、帶過的人數、解決過的難題……' },
+      { type:'sectionTitle', label:'第二個世界：你長期投入、卻可能被忽略的能力或熱情' },
+      { key:'second_domain', type:'tags', label:'除了主要專業之外，你長期鑽研、投入時間精力的領域或興趣是什麼？',
+        placeholder:'輸入一項後按 Enter 新增，可以加很多個' },
+      { key:'second_domain_why', type:'textarea', label:'你為什麼會被這些領域吸引？它們滿足了你的什麼？',
+        placeholder:'越誠實越好，這通常是別人看不到、但你最投入的部分' },
       { type:'sectionTitle', label:'交集辨識' },
-      { key:'intersection', type:'textarea', label:'這兩個世界疊加起來，妳能做到「別人拿不走」的事是什麼？',
-        placeholder:'提示：試著完成這句話——「我是少數同時具備＿＿＿與＿＿＿的人。」', maxLength:300 },
-      { key:'scarcity_score', type:'range', label:'這個交集，此刻在市場上有多稀缺？', min:1, max:10, step:1, def:7, unit:' / 10' },
+      { key:'intersection', type:'textarea', label:'把這兩個世界疊加起來，試著完成這句話：「我是少數同時具備＿＿＿與＿＿＿的人。」', maxLength:300,
+        placeholder:'先寫下第一個直覺版本，不用完美' },
+      { key:'intersection_proof', type:'textarea', label:'有沒有一個具體的小故事或案例，證明這個交集曾經真實發揮作用？',
+        placeholder:'例如：有一次我用＿＿＿的方式，解決了一般＿＿＿背景的人解決不了的問題……' },
+      { key:'scarcity_score', type:'range', label:'誠實評估：這個交集，此刻在市場上有多稀缺？', min:1, max:10, step:1, def:5, unit:' / 10' },
     ]},
 
   { id:'positioning', nav:'利基定位', title:'利基市場重新定位',
-    subtitle:'把品牌命題從偏內容取向的抽象語彙，收斂為更具商業辨識度、能被企業採購與個人付費的專業定位。',
+    subtitle:'把定位語彙從抽象、容易與別人重疊的說法，收斂成更具體、能被清楚辨識與付費的專業定位。',
     fields:[
-      { key:'old_positioning', type:'text', label:'舊命題／舊定位語彙', placeholder:'例：女性內在成長與心理學分享' },
-      { key:'new_positioning', type:'text', label:'新命題聚焦方向', placeholder:'例：業績心理學／業務身心整合／妳的自訂命名' },
-      { key:'elevator_pitch', type:'textarea', label:'30 字內電梯簡報：向陌生人說明妳現在做什麼', maxLength:60,
-        placeholder:'一句話，讓陌生人聽完就知道要不要找妳' },
-      { key:'problem_to_solve', type:'textarea', label:'妳要解決的是什麼具體、可被驗證成效的問題？',
-        placeholder:'例如：幫業務工作者把「知道」轉化為「做得到」，突破業績天花板' },
-      { key:'identity_name', type:'text', label:'妳想被稱為什麼身分／妳的方法論想叫什麼名字？',
-        placeholder:'例：業績心理學教練、業務身心整合師……' },
+      { key:'old_positioning', type:'text', label:'如果現在請你用一句話描述「你是做什麼的」，你會怎麼說？', placeholder:'先寫下最直覺的答案，不用修飾' },
+      { key:'positioning_gap', type:'textarea', label:'這句話，會不會讓你和很多同類型的人聽起來很像？哪裡容易被搞混？',
+        placeholder:'誠實寫下這句話目前的問題' },
+      { key:'new_positioning', type:'text', label:'結合上一步找到的稀缺交集，你想聚焦的新方向是什麼？', placeholder:'用一句話描述新的聚焦方向' },
+      { key:'elevator_pitch', type:'textarea', label:'30 字內電梯簡報：讓一個完全不認識你的人，聽完就知道要不要找你', maxLength:60,
+        placeholder:'一句話，讓陌生人聽完就知道要不要找你' },
+      { key:'problem_to_solve', type:'textarea', label:'你真正要解決的是誰的什麼具體問題？成效要怎麼被驗證？',
+        placeholder:'越具體越好，避免抽象的形容詞' },
+      { key:'identity_name', type:'text', label:'你想被稱為什麼身分？或者，你的方法／系統想取什麼名字？',
+        placeholder:'選填，例如：＿＿教練、＿＿顧問、＿＿方法' },
     ]},
 
   { id:'audience', nav:'目標客群', title:'目標客群雙圈定位',
-    subtitle:'核心圈是變現主力，外圈是內容擴散與長期信任的基礎盤，兩者透過內容互相餵養、逐步靠攏。',
+    subtitle:'核心圈是你的變現主力，外圈是內容擴散與信任累積的基礎盤，兩者透過內容互相靠近。',
     fields:[
-      { type:'sectionTitle', label:'核心圈：變現主力客群' },
-      { key:'core_age_min', type:'number', label:'核心客群年齡下限', placeholder:'35' },
-      { key:'core_age_max', type:'number', label:'核心客群年齡上限', placeholder:'50' },
-      { key:'core_industry', type:'chips', label:'核心客群所在產業／角色（可多選）',
-        options:['直銷','保險','零售門市','一般業務／銷售','團隊管理者'] },
-      { key:'core_pain', type:'chips', label:'她們最典型的卡點（可多選）',
-        options:['業績停滯／團隊帶領吃力','自我懷疑、害怕被拒絕','把工作表現與自我價值過度綁定','上過很多技巧課卻無法穩定執行','對是否要留在這個行業感到動搖'] },
-      { type:'sectionTitle', label:'外圈：內容擴散與信任基礎' },
-      { key:'outer_desc', type:'textarea', label:'外圈延伸客群：她們是誰？為什麼還留在妳身邊？',
-        placeholder:'例如：關注榮格、NLP、內在覺察與自我探索，追求生命意義感的女性讀者' },
+      { type:'sectionTitle', label:'核心圈：真正會付費的人' },
+      { key:'core_age_min', type:'number', label:'核心客群年齡下限', placeholder:'例：30' },
+      { key:'core_age_max', type:'number', label:'核心客群年齡上限', placeholder:'例：50' },
+      { key:'core_who', type:'text', label:'他們的身分或角色是什麼？', placeholder:'例如：中階主管、自營業者、初階創業者……' },
+      { key:'core_pain', type:'tags', label:'他們最典型的卡點或痛點是什麼？', placeholder:'輸入一項後按 Enter 新增，可以加很多個' },
+      { key:'core_trigger', type:'textarea', label:'是什麼樣的具體時刻，會讓他們願意開始找人、花錢解決這個問題？',
+        placeholder:'例如：業績連續三個月未達標、被下最後通牒……' },
+      { type:'sectionTitle', label:'外圈：關注你、但還不到付費階段的人' },
+      { key:'outer_desc', type:'textarea', label:'他們是誰？為什麼會關注你、留在你身邊？',
+        placeholder:'描述外圈受眾的樣貌與動機' },
+      { key:'outer_to_core', type:'textarea', label:'什麼樣的內容或互動，可能讓外圈的人有一天走進核心圈？',
+        placeholder:'思考從「關注」到「付費」之間，缺的是什麼' },
       { type:'sectionTitle', label:'差異化定位' },
-      { key:'diff_business_coach', type:'textarea', label:'市場上的「業務教練型」角色，強在哪裡、缺在哪裡？',
-        placeholder:'擅長話術、系統與紀律，但對深層心理動力的理解停留在表層' },
-      { key:'diff_healer', type:'textarea', label:'市場上的「心靈療癒型」角色，強在哪裡、缺在哪裡？',
-        placeholder:'擅長內在探索與情緒工作，但缺乏真實商業現場經驗' },
-      { key:'diff_you', type:'textarea', label:'妳站在這兩者之間的什麼位置？',
-        placeholder:'用業務工作者聽得懂的語言，處理她們真正卡住的內在議題' },
+      { key:'diff_archetype_a', type:'textarea', label:'在你的領域裡，市場上已經存在的一種典型角色，他們強在哪裡、缺在哪裡？',
+        placeholder:'先描述這個典型角色是誰，再分析優缺點' },
+      { key:'diff_archetype_b', type:'textarea', label:'還有沒有另一種典型角色？他們強在哪裡、缺在哪裡？',
+        placeholder:'選填——如果你的領域裡存在第二種常見角色' },
+      { key:'diff_you', type:'textarea', label:'對比這些角色，你自己站在什麼獨特的位置上？',
+        placeholder:'這個答案，通常就是你的差異化定位' },
     ]},
 
   { id:'engines', nav:'商業模式', title:'三引擎商業模式設計',
-    subtitle:'一對一負責驗證方法論，線上課程負責規模化槓桿，企業內訓負責放大信任與單位報酬——三者互相餵養，不是三條獨立產品線。',
+    subtitle:'一對一服務負責驗證方法論，規模化產品負責槓桿放大，機構／企業合作負責放大信任與單位報酬——三者互相餵養，不是三條各自獨立的產品線。',
     fields:[
-      { type:'sectionTitle', label:'引擎一・一對一／小班教練（信任驗證引擎）' },
-      { key:'e1_service', type:'text', label:'服務內容／形式', placeholder:'例：一對一深度陪伴、小班諮詢' },
-      { key:'e1_seed_count', type:'range', label:'種子客戶目標人數', min:3, max:12, step:1, def:6, unit:' 人' },
+      { type:'sectionTitle', label:'引擎一・一對一／小班服務（信任驗證引擎）' },
+      { key:'e1_service', type:'text', label:'一對一或小班服務的內容／形式是什麼？', placeholder:'例：一對一深度陪伴、小班諮詢、診斷會談' },
+      { key:'e1_seed_count', type:'range', label:'你想邀請幾位種子客戶，來驗證這個服務？', min:3, max:12, step:1, def:5, unit:' 人' },
       { key:'e1_pricing_mode', type:'radio', label:'定價模式',
         options:['免費交換深度回饋','低於市場價測試','正式定價'] },
       { key:'e1_price', type:'number', label:'預計定價（NT$）', placeholder:'' },
-      { type:'sectionTitle', label:'引擎二・線上課程／知識產品（規模化槓桿引擎）' },
-      { key:'e2_topic', type:'text', label:'聚焦主題（先解決哪一個具體卡點？）', placeholder:'例：害怕被拒絕、業績與自我價值過度綁定' },
+      { type:'sectionTitle', label:'引擎二・規模化產品（槓桿引擎）' },
+      { key:'e2_topic', type:'text', label:'如果要做一個規模化的線上產品，你會先聚焦解決哪一個具體卡點？', placeholder:'選一個最痛、最具體的切入點' },
       { key:'e2_format', type:'radio', label:'產品形式',
-        options:['先導班／搶先體驗班','完整線上課程','知識產品包（工具包／範本）'] },
+        options:['搶先體驗班／先導班','完整線上課程','知識產品包（工具包／範本／訂閱內容）'] },
       { key:'e2_price', type:'number', label:'預計定價（NT$）', placeholder:'' },
-      { type:'sectionTitle', label:'引擎三・企業內訓與公開班（信任放大與 B2B 引擎）' },
-      { key:'e3_industry', type:'text', label:'目標產業／企業窗口', placeholder:'例：直銷、零售、業務團隊管理相關產業' },
+      { type:'sectionTitle', label:'引擎三・機構或企業合作（信任放大與 B2B 引擎）' },
+      { key:'e3_industry', type:'text', label:'你想切入的目標產業或機構類型是什麼？', placeholder:'例：企業內訓、公協會、社群平台……' },
       { key:'e3_format', type:'radio', label:'切入形式',
-        options:['單場短講','工作坊','正式內訓專案'] },
+        options:['單場短講','工作坊','正式合作專案'] },
       { key:'e3_price', type:'number', label:'預計定價／報價（NT$）', placeholder:'' },
       { type:'sectionTitle', label:'飛輪效應' },
-      { key:'flywheel_notes', type:'textarea', label:'三個引擎之間，如何互相餵養、串接？',
-        placeholder:'例如：一對一的轉化故事成為課程與內訓的素材；內訓接觸到的 HR／業務同仁流向一對一或課程……' },
+      { key:'flywheel_notes', type:'textarea', label:'這三個引擎之間，要怎麼互相餵養、串接？',
+        placeholder:'例如：一對一的轉化故事成為產品與合作的素材；合作接觸到的人流向一對一或產品……' },
     ]},
 
   { id:'pricing', nav:'定價與獲客', title:'定價策略與早期獲客',
-    subtitle:'用「具備企業高階治理實戰背景的專業教練」這個稀缺參照系定價，而不是用一般心靈成長教練的行情自我壓低。',
+    subtitle:'用你稀缺交集所支撐的專業行情定價，而不是用最擁擠那個類別的行情自我壓低。',
     fields:[
-      { key:'pricing_reference', type:'radio', label:'妳想用哪個參照系定價？',
-        options:['一般心靈成長教練行情','具企業高階治理背景的稀缺專業行情（建議）'] },
-      { key:'entry_offer', type:'text', label:'低摩擦力入門產品', placeholder:'例：一次性付費深度診斷會談' },
+      { key:'pricing_reference', type:'radio', label:'你想用哪個參照系定價？',
+        options:['市場上最常見、也最擁擠的行情','由我的稀缺交集所支撐的專業行情（建議）'] },
+      { key:'entry_offer', type:'text', label:'你可以設計一個什麼樣的低摩擦力入門產品，讓人願意先試試看？', placeholder:'例：一次性付費深度診斷會談' },
       { type:'sectionTitle', label:'早期獲客渠道' },
-      { key:'acquisition_channels', type:'chips', label:'妳現有、成本趨近於零的自有資產（可多選）',
-        options:['她的極光既有追蹤者','LINE 社群','EMBA 同學網絡','過去客戶的口碑轉介'] },
-      { key:'acquisition_other', type:'text', label:'其他渠道（選填）', placeholder:'' },
+      { key:'acquisition_channels', type:'tags', label:'你現有、成本趨近於零的自有資產或渠道有哪些？',
+        placeholder:'例如：既有追蹤者、社群、校友網絡……輸入後按 Enter 新增' },
       { type:'staticHtml', html:`
-        <div class="warn-box"><span class="dot"></span><div><b style="color:#EBCE86;">雅芳直銷／業務網絡</b> 屬於現職公司的商業資源，不適合直接用來做個人品牌的獲客渠道。這個邊界會在下一步進一步確認。</div></div>
+        <div class="warn-box"><span class="dot"></span><div>如果你目前有一份正職工作，任職公司的客戶名單或商業網絡通常屬於公司資源，不適合直接拿來當作個人品牌的獲客渠道。這個邊界會在下一步進一步確認。</div></div>
       `},
-      { key:'confirm_boundary_pricing', type:'checkbox', label:'我理解並會避免使用現職客戶名單／直銷網絡作為個人品牌的獲客渠道' },
+      { key:'confirm_boundary_pricing', type:'checkbox', label:'我理解並會避免使用現職雇主的客戶名單或商業網絡，作為個人品牌的獲客渠道' },
     ]},
 
   { id:'roadmap', nav:'時間軸與邊界', title:'分階段時間軸與風險邊界',
-    subtitle:'漸進式、本業為主的節奏，確保計畫可以真實執行，而不是另一個容易半途而廢的宏大願景。',
+    subtitle:'漸進式、以本業為主的節奏，確保計畫可以真實執行，而不是另一個容易半途而廢的宏大願景。',
     fields:[
       { type:'sectionTitle', label:'第一至二個月・方法論命名與基礎建設' },
-      { key:'stage0_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'收斂榮格／NLP／薩提爾／希塔工具成一套框架，為方法論命名' },
-      { type:'sectionTitle', label:'第三至五個月・小規模一對一試點' },
-      { key:'stage1_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'邀請 5-8 位種子客戶，取得誠實回饋與轉化故事' },
-      { type:'sectionTitle', label:'第六至九個月・正式開放一對一，啟動課程設計' },
-      { key:'stage2_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'依種子客戶回饋調整方法論，開始測試企業內訓水溫' },
-      { type:'sectionTitle', label:'第九至十二個月・線上課程上線，切入企業內訓' },
-      { key:'stage3_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'先導班上線，主動接觸企業窗口' },
+      { key:'stage0_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：把過去累積的知識與經驗收斂成一套可以命名、可以說明的方法論' },
+      { type:'sectionTitle', label:'第三至五個月・小規模試點' },
+      { key:'stage1_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：邀請幾位種子客戶，取得誠實回饋與轉化故事' },
+      { type:'sectionTitle', label:'第六至九個月・正式開放服務，啟動規模化產品設計' },
+      { key:'stage2_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：依種子客戶回饋調整方法論，開始測試機構合作水溫' },
+      { type:'sectionTitle', label:'第九至十二個月・規模化產品上線，切入機構合作' },
+      { key:'stage3_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：先導班上線，主動接觸潛在合作窗口' },
       { type:'sectionTitle', label:'十二個月之後・檢視成果，決定投入強度' },
-      { key:'stage4_notes', type:'textarea', label:'妳的調整或行動筆記', placeholder:'全面檢視三引擎驗證結果，決定下一階段投入比例' },
+      { key:'stage4_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：全面檢視三引擎驗證結果，決定下一階段投入比例' },
       { type:'sectionTitle', label:'時間與角色邊界' },
       { key:'weekly_time_cap', type:'range', label:'每週投入上限（小時）', min:1, max:15, step:1, def:5, unit:' 小時' },
-      { key:'boundary_1', type:'checkbox', label:'對外溝通時，清楚區隔「業務營運主管」與「個人教練／講師」身分' },
-      { key:'boundary_2', type:'checkbox', label:'不使用雅芳客戶名單、直銷夥伴網絡作為個人品牌獲客渠道' },
-      { key:'boundary_3', type:'checkbox', label:'已設定固定、可預期的時間箱（而非「有空再做」）' },
-      { key:'boundary_4', type:'checkbox', label:'了解並會遵守公司內部利益衝突相關規範' },
+      { key:'boundary_1', type:'checkbox', label:'對外溝通時，我能清楚區隔「正職身分」與「個人品牌／教練／講師」身分' },
+      { key:'boundary_2', type:'checkbox', label:'我不會使用現職雇主的客戶名單或商業網絡，作為個人品牌的獲客渠道' },
+      { key:'boundary_3', type:'checkbox', label:'我已經設定固定、可預期的時間箱（而非「有空再做」）' },
+      { key:'boundary_4', type:'checkbox', label:'我了解並會遵守目前雇主內部關於利益衝突的相關規範（若適用）' },
     ]},
 
   { id:'summary', nav:'總結' },
@@ -505,6 +492,48 @@ function renderField(field, container){
       chips.appendChild(chip);
     });
     wrap.appendChild(chips);
+  }
+  else if(field.type === 'tags'){
+    const box = el('div', null);
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = field.placeholder || '輸入後按 Enter 新增';
+    const chipsWrap = el('div','chips');
+    chipsWrap.style.marginTop = '10px';
+    function renderChips(){
+      chipsWrap.innerHTML = '';
+      const arr = getVal(field.key, []);
+      arr.forEach((tag, idx)=>{
+        const chip = el('div','chip selected', tag + '&nbsp;&nbsp;✕');
+        chip.title = '點擊移除';
+        chip.addEventListener('click', ()=>{
+          let cur = getVal(field.key, []).slice();
+          cur.splice(idx,1);
+          setVal(field.key, cur);
+          renderChips();
+          refreshSummaryIfVisible();
+        });
+        chipsWrap.appendChild(chip);
+      });
+    }
+    input.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        const v = input.value.trim();
+        if(v){
+          let cur = getVal(field.key, []).slice();
+          if(!cur.includes(v)) cur.push(v);
+          setVal(field.key, cur);
+          input.value = '';
+          renderChips();
+          refreshSummaryIfVisible();
+        }
+      }
+    });
+    box.appendChild(input);
+    box.appendChild(chipsWrap);
+    renderChips();
+    wrap.appendChild(box);
   }
   else if(field.type === 'radio'){
     const group = el('div','radio-group');
@@ -659,14 +688,14 @@ function renderIntro(content){
 
   const hero = el('div','hero');
   const copy = el('div','hero-copy');
-  copy.appendChild(el('div','eyebrow','HER AURORA · REPOSITIONING LAB'));
+  copy.appendChild(el('div','eyebrow','POSITIONING COMPASS · SELF-DISCOVERY LAB'));
   copy.appendChild(el('h1', null, '個人品牌重新定位<br>× 商業模式設計工作坊'));
-  copy.appendChild(el('p','sub','從稀缺資產交集出發，重新校準妳的利基市場，設計不依賴流量規模的第二收入曲線。'));
+  copy.appendChild(el('p','sub','透過一連串引導式提問，重新盤點你的過去、現在與未來，找出別人拿不走的稀缺價值，設計出屬於你自己的商業模式。'));
   const meta = el('div','meta-row');
   meta.innerHTML = `
-    <span>客戶　<b>黃 Ellie ｜ 台灣雅芳業務營運處處長</b></span>
-    <span>版本　<b>重新定位工作坊</b></span>
-    <span>日期　<b>2026 年 7 月</b></span>
+    <span>預計時間　<b>20–30 分鐘</b></span>
+    <span>資料儲存　<b>只留在你的瀏覽器，不會上傳到任何伺服器</b></span>
+    <span>適用對象　<b>任何想重新設計個人品牌與商業模式的人</b></span>
   `;
   copy.appendChild(meta);
   const startBtn = el('button','btn btn-primary btn-lg','開始重新定位 →');
@@ -680,28 +709,11 @@ function renderIntro(content){
 
   wrap.appendChild(hero);
 
-  const recap = document.createElement('details');
-  recap.className = 'recap';
-  recap.innerHTML = `
-    <summary>回顧妳的舊版定位規劃 <span class="arrow">›</span></summary>
-    <p class="lead">在開始之前，先重新看一眼過去那份規劃裡最核心的判斷——這套工作坊會從這裡出發，帶妳確認哪裡要延續、哪裡要調整。</p>
-    <div class="recap-grid">
-      <div class="recap-item"><h4>品牌</h4><p>她的極光 Her Aurora——內容系統、視覺識別、五代理人內容生產架構已建立，但尚未轉化為現金流。</p></div>
-      <div class="recap-item"><h4>稀缺資產交集</h4><p>十六年外商直銷業務治理實戰（直銷、電銷、門市、訓練培訓、業務分析、全通路，六個團隊）× 榮格心理學、NLP、薩提爾模式、希塔療癒的深度內在工作訓練。</p></div>
-      <div class="recap-item"><h4>舊命題問題</h4><p>停留在「女性成長／心靈療癒」高度飽和的類別語彙裡，與同類創作者共享框架，難以被市場辨識出差異。</p></div>
-      <div class="recap-item"><h4>提出的新命題</h4><p>「業績心理學」／「業務身心整合」——業績卡關往往是內在議題投射在業務行為上的結果，妳能同時診斷內在議題與業務系統缺口。</p></div>
-      <div class="recap-item"><h4>三引擎商業模式</h4><p>一對一／小班教練（信任驗證）→ 線上課程／知識產品（規模化槓桿）→ 企業內訓與公開班（信任放大與 B2B），三者互相餵養。</p></div>
-      <div class="recap-item"><h4>角色邊界</h4><p>雅芳現職的客戶名單、直銷網絡不適合作為個人品牌獲客渠道；需清楚區隔「業務主管」與「個人教練」身分。</p></div>
-    </div>
-    <div class="recap-quote">「這次重新定位的核心命題很清楚：妳擁有的不是一般網紅或心靈老師的資產組合，而是這兩者極少同時存在於同一個人身上的交集。」</div>
-  `;
-  wrap.appendChild(recap);
-
   const howto = el('div','field-card');
   const hh = el('div','field-card-header');
   hh.appendChild(el('h3',null,'這套工作坊怎麼用'));
   howto.appendChild(hh);
-  howto.appendChild(el('p',null,'接下來會走過七個階段：回顧過去、現在盤點、利基市場重新定位、目標客群、三引擎商業模式、定價與獲客、時間軸與風險邊界。每一步都會自動儲存在這個瀏覽器裡，妳可以隨時關閉分次填寫，回來時進度會保留。走完之後，會為妳生成一張完整的「品牌定位與商業模式卡」，可以下載或列印。'));
+  howto.appendChild(el('p',null,'接下來會走過七個階段：回顧過去、現在盤點（稀缺交集）、利基市場重新定位、目標客群、三引擎商業模式、定價與獲客、時間軸與風險邊界。每一題都設計成問句，請寫下你自己的真實答案——沒有標準答案，也沒有人會看到你的回答。所有內容都自動存在這個瀏覽器裡，你可以隨時關閉、分次填寫，回來時進度會保留。走完之後，會為你生成一張完整的「品牌定位與商業模式卡」，可以下載或列印。'));
   wrap.appendChild(howto);
 
   content.appendChild(wrap);
@@ -731,9 +743,9 @@ function summaryItem(title, key){
 function renderSummary(content){
   const wrap = el('div', null);
   const header = el('div','step-header');
-  header.appendChild(el('div','eyebrow','HER AURORA · YOUR CANVAS'));
-  header.appendChild(el('h2',null,'妳的品牌定位與商業模式卡'));
-  header.appendChild(el('p',null,'這是根據妳剛才每一步的回答，自動整理出的定位與商業模式摘要。可以隨時回到前面的步驟調整，這裡會即時更新。'));
+  header.appendChild(el('div','eyebrow','POSITIONING COMPASS · YOUR CANVAS'));
+  header.appendChild(el('h2',null,'你的品牌定位與商業模式卡'));
+  header.appendChild(el('p',null,'這是根據你剛才每一步的回答，自動整理出的定位與商業模式摘要。可以隨時回到前面的步驟調整，這裡會即時更新。'));
   wrap.appendChild(header);
 
   // 1. 品牌命題
@@ -745,7 +757,7 @@ function renderSummary(content){
   g1.appendChild(summaryItem('新命題','new_positioning'));
   g1.appendChild(summaryItem('30 字電梯簡報','elevator_pitch'));
   g1.appendChild(summaryItem('要解決的問題','problem_to_solve'));
-  g1.appendChild(summaryItem('妳的身分／方法論命名','identity_name'));
+  g1.appendChild(summaryItem('你的身分／方法論命名','identity_name'));
   c1.appendChild(g1);
   s1.appendChild(c1);
   wrap.appendChild(s1);
@@ -755,9 +767,9 @@ function renderSummary(content){
   s2.appendChild(el('h3',null,'<span class="idx">02</span> 稀缺資產交集'));
   const c2 = el('div','summary-card');
   const g2 = el('div','summary-grid');
-  g2.appendChild(summaryItem('實戰年資','years_experience'));
-  g2.appendChild(summaryItem('帶領團隊／職能','teams_led'));
-  g2.appendChild(summaryItem('內在工作訓練','inner_work'));
+  g2.appendChild(summaryItem('實戰年資','experience_years'));
+  g2.appendChild(summaryItem('擔任角色／職能','experience_roles'));
+  g2.appendChild(summaryItem('第二個世界（長期投入的領域）','second_domain'));
   g2.appendChild(summaryItem('稀缺分數','scarcity_score'));
   const inter = el('div','summary-item');
   inter.style.gridColumn = '1 / -1';
@@ -778,10 +790,10 @@ function renderSummary(content){
   const ageBox = el('div','summary-item'); ageBox.appendChild(el('h5',null,'核心客群年齡'));
   ageBox.appendChild(el('p', null, (ageMin==='—'&&ageMax==='—') ? '（尚未填寫）' : (ageMin+' - '+ageMax+' 歲')));
   g3.appendChild(ageBox);
-  g3.appendChild(summaryItem('核心產業／角色','core_industry'));
+  g3.appendChild(summaryItem('核心客群身分／角色','core_who'));
   g3.appendChild(summaryItem('核心痛點','core_pain'));
   g3.appendChild(summaryItem('外圈客群','outer_desc'));
-  g3.appendChild(summaryItem('妳的差異化位置','diff_you'));
+  g3.appendChild(summaryItem('你的差異化位置','diff_you'));
   c3.appendChild(g3);
   s3.appendChild(c3);
   wrap.appendChild(s3);
@@ -867,7 +879,7 @@ function renderSummary(content){
   actions.appendChild(backBtn); actions.appendChild(dlBtn); actions.appendChild(printBtn); actions.appendChild(resetBtn);
   wrap.appendChild(actions);
 
-  const sig = el('footer','sig','HER AURORA · 個人品牌重新定位與商業模式規劃工作坊　撰寫對象　黃 Ellie｜台灣雅芳業務營運處處長');
+  const sig = el('footer','sig','POSITIONING COMPASS · 個人品牌重新定位與商業模式設計工作坊　所有內容僅儲存於你的瀏覽器本機，不會上傳到任何伺服器');
   wrap.appendChild(sig);
 
   content.appendChild(wrap);
@@ -875,8 +887,7 @@ function renderSummary(content){
 
 function downloadSummary(){
   const lines = [];
-  lines.push('HER AURORA — 個人品牌重新定位與商業模式規劃');
-  lines.push('客戶：黃 Ellie｜台灣雅芳業務營運處處長');
+  lines.push('POSITIONING COMPASS — 個人品牌重新定位與商業模式規劃');
   lines.push('生成日期：' + new Date().toLocaleDateString('zh-TW'));
   lines.push('='.repeat(50));
 
@@ -888,16 +899,16 @@ function downloadSummary(){
   lines.push('身分／方法論命名：' + textOr('identity_name','（未填寫）'));
 
   lines.push('\n【二、稀缺資產交集】');
-  lines.push('實戰年資：' + textOr('years_experience','（未填寫）'));
-  lines.push('帶領團隊／職能：' + textOr('teams_led','（未填寫）'));
-  lines.push('具體成果：' + textOr('achievements','（未填寫）'));
-  lines.push('內在工作訓練：' + textOr('inner_work','（未填寫）'));
+  lines.push('實戰年資：' + textOr('experience_years','（未填寫）'));
+  lines.push('擔任角色／職能：' + textOr('experience_roles','（未填寫）'));
+  lines.push('具體成果：' + textOr('experience_achieve','（未填寫）'));
+  lines.push('第二個世界（長期投入的領域）：' + textOr('second_domain','（未填寫）'));
   lines.push('別人拿不走的事：' + textOr('intersection','（未填寫）'));
   lines.push('稀缺分數：' + textOr('scarcity_score','（未填寫）') + ' / 10');
 
   lines.push('\n【三、目標客群】');
   lines.push('核心客群年齡：' + textOr('core_age_min','—') + ' - ' + textOr('core_age_max','—'));
-  lines.push('核心產業／角色：' + textOr('core_industry','（未填寫）'));
+  lines.push('核心客群身分／角色：' + textOr('core_who','（未填寫）'));
   lines.push('核心痛點：' + textOr('core_pain','（未填寫）'));
   lines.push('外圈客群：' + textOr('outer_desc','（未填寫）'));
   lines.push('差異化位置：' + textOr('diff_you','（未填寫）'));
