@@ -289,11 +289,16 @@ const STEPS = [
   { id:'past', nav:'回顧過去', title:'回顧過去：你的品牌資產盤點',
     subtitle:'重新定位不是推翻過去，而是誠實盤點你已經累積了什麼、又卡在哪裡——從已有的資產裡，找出真正值得放大的部分。以下問題沒有標準答案，寫下你自己的真實經驗即可。',
     fields:[
+      { type:'sectionTitle', label:'不知道要從哪裡講起？' },
+      { key:'story_dump', type:'textarea', wordCount:true, tall:true, label:'先把想到的東西一次倒出來（選填）',
+        help:'不用組織、不用完整，想到什麼寫什麼。這段文字只存在你的瀏覽器裡，寫完之後，可以回頭把重點填進下面一題一題的問題裡。',
+        placeholder:'例如：我從什麼時候開始覺得現在的方向卡住了、我一直很想做但還沒做的事、別人常常誤會我在做什麼、我做過最不像自己的一個決定……' },
       { type:'sectionTitle', label:'你曾經投入的資產' },
       { key:'past_assets', type:'chips', label:'回顧過去，你曾經花心力打造或累積了哪些東西？（可多選）',
         options:['內容或作品（文章、影片、課程、著作等）','個人品牌或視覺識別','社群追蹤者或會員名單','人脈網絡（同學、同業、社團）','過去客戶或學員的口碑','專業證照或資格','其他人給過你的正面回饋或肯定'] },
       { key:'past_assets_other', type:'text', label:'還有其他你想到、但還沒被說出來的資產嗎？（選填）', placeholder:'寫下任何你覺得算是資產的東西' },
       { key:'past_assets_value', type:'textarea', label:'這些資產目前為你帶來了什麼？又還沒轉化成什麼？',
+        help:'越具體越好：用一個數字或畫面來說，會比形容詞更有記憶點（例如不是「小有名氣」，而是「LINE社群累積了800人」）',
         placeholder:'例如：讓我有一定的知名度與信任感，但還沒有變成穩定的收入……' },
       { type:'sectionTitle', label:'卡住的原因' },
       { key:'past_stuck_reason', type:'radio', label:'回想過去的方向或定位，你覺得最主要卡在哪裡？',
@@ -312,7 +317,8 @@ const STEPS = [
       { key:'experience_years', type:'number', label:'在你最主要的專業領域，你已經累積了幾年的實戰經驗？', placeholder:'例：10' },
       { key:'experience_roles', type:'text', label:'你曾經／目前擔任過哪些角色或職能？', placeholder:'例如：業務、行銷、教學、管理、設計、研發……' },
       { key:'experience_achieve', type:'textarea', label:'在這個領域，你有哪些具體、可被驗證的成果？',
-        placeholder:'業績數字、獲獎、完成的專案、帶過的人數、解決過的難題……' },
+        help:'寫下確切的數字或場景，而不是「表現不錯」這種形容詞——數字和畫面才讓人記得住',
+        placeholder:'例如：帶過六個門市、每年談超過200場客戶會議、把某項指標從X提升到Y……' },
       { type:'sectionTitle', label:'第二個世界：你長期投入、卻可能被忽略的能力或熱情' },
       { key:'second_domain', type:'tags', label:'除了主要專業之外，你長期鑽研、投入時間精力的領域或興趣是什麼？',
         placeholder:'輸入一項後按 Enter 新增，可以加很多個' },
@@ -322,6 +328,7 @@ const STEPS = [
       { key:'intersection', type:'textarea', label:'把這兩個世界疊加起來，試著完成這句話：「我是少數同時具備＿＿＿與＿＿＿的人。」', maxLength:300,
         placeholder:'先寫下第一個直覺版本，不用完美' },
       { key:'intersection_proof', type:'textarea', label:'有沒有一個具體的小故事或案例，證明這個交集曾經真實發揮作用？',
+        help:'寫成一個有畫面的小故事（時間、地點、發生什麼事），這種具體案例本身就是很好的內容素材',
         placeholder:'例如：有一次我用＿＿＿的方式，解決了一般＿＿＿背景的人解決不了的問題……' },
       { key:'scarcity_score', type:'range', label:'誠實評估：這個交集，此刻在市場上有多稀缺？', min:1, max:10, step:1, def:5, unit:' / 10' },
     ]},
@@ -350,6 +357,7 @@ const STEPS = [
       { key:'core_who', type:'text', label:'他們的身分或角色是什麼？', placeholder:'例如：中階主管、自營業者、初階創業者……' },
       { key:'core_pain', type:'tags', label:'他們最典型的卡點或痛點是什麼？', placeholder:'輸入一項後按 Enter 新增，可以加很多個' },
       { key:'core_trigger', type:'textarea', label:'是什麼樣的具體時刻，會讓他們願意開始找人、花錢解決這個問題？',
+        help:'描述一個具體場景，而不是「當他們有需要的時候」這種空泛說法',
         placeholder:'例如：業績連續三個月未達標、被下最後通牒……' },
       { type:'sectionTitle', label:'外圈：關注你、但還不到付費階段的人' },
       { key:'outer_desc', type:'textarea', label:'他們是誰？為什麼會關注你、留在你身邊？',
@@ -466,16 +474,21 @@ function renderField(field, container){
     const ta = document.createElement('textarea');
     ta.placeholder = field.placeholder || '';
     if(field.maxLength) ta.maxLength = field.maxLength;
+    if(field.tall) ta.style.minHeight = '160px';
     ta.value = getVal(field.key, '');
     let counter;
-    if(field.maxLength){ counter = el('div','counter'); }
+    if(field.maxLength || field.wordCount){ counter = el('div','counter'); }
+    function updateCounter(){
+      if(!counter) return;
+      counter.textContent = field.maxLength ? (ta.value.length + ' / ' + field.maxLength) : ('目前 ' + ta.value.length + ' 字');
+    }
     ta.addEventListener('input', ()=>{
       setVal(field.key, ta.value);
-      if(counter) counter.textContent = ta.value.length + ' / ' + field.maxLength;
+      updateCounter();
       refreshSummaryIfVisible();
     });
     wrap.appendChild(ta);
-    if(counter){ counter.textContent = ta.value.length + ' / ' + field.maxLength; wrap.appendChild(counter); }
+    if(counter){ updateCounter(); wrap.appendChild(counter); }
   }
   else if(field.type === 'chips'){
     const chips = el('div','chips');
@@ -713,7 +726,7 @@ function renderIntro(content){
   const hh = el('div','field-card-header');
   hh.appendChild(el('h3',null,'這套工作坊怎麼用'));
   howto.appendChild(hh);
-  howto.appendChild(el('p',null,'接下來會走過七個階段：回顧過去、現在盤點（稀缺交集）、利基市場重新定位、目標客群、三引擎商業模式、定價與獲客、時間軸與風險邊界。每一題都設計成問句，請寫下你自己的真實答案——沒有標準答案，也沒有人會看到你的回答。所有內容都自動存在這個瀏覽器裡，你可以隨時關閉、分次填寫，回來時進度會保留。走完之後，會為你生成一張完整的「品牌定位與商業模式卡」，可以下載或列印。'));
+  howto.appendChild(el('p',null,'接下來會走過七個階段：回顧過去、現在盤點（稀缺交集）、利基市場重新定位、目標客群、三引擎商業模式、定價與獲客、時間軸與風險邊界。每一題都設計成問句，請寫下你自己的真實答案——沒有標準答案，也沒有人會看到你的回答。如果一時不知道從哪裡講起，第一步也可以先隨意寫一段自由發揮的文字，再回頭整理。所有內容都自動存在這個瀏覽器裡，你可以隨時關閉、分次填寫，回來時進度會保留。走完之後，會為你生成一張完整的「品牌定位與商業模式卡」，並根據你的回答自動組出幾個可以直接使用的內容標題草稿，全部都可以下載或列印。'));
   wrap.appendChild(howto);
 
   content.appendChild(wrap);
@@ -738,6 +751,39 @@ function summaryItem(title, key){
   const p = el('p', val === '（尚未填寫）' ? 'empty' : null, val);
   box.appendChild(p);
   return box;
+}
+
+function shortText(s, n){ s = String(s||'').trim(); return s.length > n ? s.slice(0, n).trim() + '…' : s; }
+function arrItem(key, idx){ const v = getVal(key, []); return Array.isArray(v) && v[idx] ? v[idx] : ''; }
+
+/* Rule-based content topic drafts — generated locally from your own answers, no AI involved. */
+function generateTopics(){
+  const topics = [];
+  const push = (s)=>{ if(s) topics.push(s); };
+  const roles = textOr('experience_roles','');
+  const secondDomain0 = arrItem('second_domain', 0);
+  if(secondDomain0 && roles) push(`從「${secondDomain0}」到「${roles}」：中間發生了什麼，讓我走上這條路？`);
+  const pastRegret = textOr('past_regret','');
+  if(pastRegret) push(`如果重來一次，關於「${shortText(pastRegret,26)}」，我會怎麼做不一樣？`);
+  const newPos = textOr('new_positioning','');
+  if(newPos) push(`為什麼我覺得「${shortText(newPos,26)}」這件事，值得被重新設計？`);
+  const corePain0 = arrItem('core_pain', 0);
+  if(corePain0) push(`關於「${corePain0}」，大部分人最常忽略的關鍵是什麼？`);
+  const corePain1 = arrItem('core_pain', 1);
+  if(corePain1) push(`「${corePain1}」這件事，我想說的三個真心話`);
+  const diffYou = textOr('diff_you','');
+  if(diffYou && roles) push(`我和一般的「${roles}」有什麼不一樣？`);
+  const interProof = textOr('intersection_proof','');
+  if(interProof) push(`一個外人很難想到的真實案例：${shortText(interProof,30)}`);
+  const problem = textOr('problem_to_solve','');
+  if(problem) push(`很多人以為「${shortText(problem,26)}」的解法只有一種，但其實……`);
+  const pastKeep = textOr('past_keep','');
+  if(pastKeep) push(`如果只能留下一件事，我會留下：「${shortText(pastKeep,26)}」——為什麼？`);
+  const e2Topic = textOr('e2_topic','');
+  if(e2Topic) push(`第一次接觸「${e2Topic}」的人，通常會先問我什麼？`);
+  const achieve = textOr('experience_achieve','');
+  if(achieve) push(`「${shortText(achieve,26)}」背後，其實藏著這個關鍵動作`);
+  return topics.slice(0, 8);
 }
 
 function renderSummary(content){
@@ -862,6 +908,23 @@ function renderSummary(content){
   s6.appendChild(c6);
   wrap.appendChild(s6);
 
+  // 7. 選題規劃
+  const topics = generateTopics();
+  const s7 = el('div','summary-section');
+  s7.appendChild(el('h3',null,'<span class="idx">07</span> 選題規劃'));
+  const c7 = el('div','summary-card');
+  if(topics.length){
+    c7.appendChild(el('p',null,'這些題目直接用你剛才自己的答案組出來，可以修改後直接當作內容標題使用：'));
+    const ol = document.createElement('ol');
+    ol.style.margin = '14px 0 0'; ol.style.paddingLeft = '20px'; ol.style.color = 'var(--text-soft)'; ol.style.fontSize = '14px'; ol.style.lineHeight = '2';
+    topics.forEach(t=>{ const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    c7.appendChild(ol);
+  } else {
+    c7.appendChild(el('p','empty','回答越多前面的題目（尤其是「第二個世界」「過去卡住的原因」「核心痛點」），這裡就會自動長出越多可以直接發文的題目。'));
+  }
+  s7.appendChild(c7);
+  wrap.appendChild(s7);
+
   const actions = el('div','final-actions');
   const backBtn = el('button','btn btn-ghost','← 回到上一步');
   backBtn.addEventListener('click', ()=> goTo(currentIndex-1));
@@ -931,6 +994,11 @@ function downloadSummary(){
   lines.push('第九至十二月：' + textOr('stage3_notes','（未填寫）'));
   lines.push('十二月之後：' + textOr('stage4_notes','（未填寫）'));
   lines.push('每週投入上限：' + textOr('weekly_time_cap','（未填寫）') + ' 小時');
+
+  const topics = generateTopics();
+  lines.push('\n【七、選題規劃（依你的回答自動組出的內容標題草稿）】');
+  if(topics.length){ topics.forEach((t,i)=> lines.push((i+1) + '. ' + t)); }
+  else { lines.push('（回答越多前面的題目，這裡會自動長出越多題目）'); }
 
   const blob = new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
   const url = URL.createObjectURL(blob);
