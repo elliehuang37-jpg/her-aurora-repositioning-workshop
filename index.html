@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>個人品牌重新定位與商業模式設計工作坊</title>
+<title>個人品牌 × 職涯方向重新定位工作坊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -244,7 +244,7 @@
       <svg class="mark" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="#CBA24B" stroke-width="1.4"/><path d="M30 14 L38 20 L38 32 C38 40 34 45 30 47 C26 45 22 40 22 32 L22 20 Z" fill="none" stroke="#CBA24B" stroke-width="1.6"/><path d="M24 30 L28 35 L37 22" fill="none" stroke="#EBCE86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div>
         <div class="wordmark">POSITIONING COMPASS</div>
-        <div class="tagline" style="font-size:12.5px;">個人品牌重新定位工作坊</div>
+        <div class="tagline" style="font-size:12.5px;">品牌 × 職涯定位工作坊</div>
       </div>
     </div>
     <div class="side-divider"></div>
@@ -310,6 +310,26 @@ const STEPS = [
         placeholder:'選填——這個答案裡，通常藏著很重要的線索' },
     ]},
 
+  { id:'self', nav:'自我探索', title:'自我探索：能量、價值與別人眼中的你',
+    subtitle:'定位不能只靠自我感覺。這一步從三個角度收集證據：什麼讓你有能量、什麼對你不可妥協、以及別人實際上怎麼使用你——外部證據往往比自我評估更準。',
+    fields:[
+      { type:'sectionTitle', label:'能量盤點' },
+      { key:'energy_gain', type:'tags', label:'回想最近半年：哪些事情做完之後，你反而更有能量？',
+        help:'不是「擅長」，是「做完會充電」——長期方向要建立在這種事情上', placeholder:'例如：一對一深談、上台教學、整理混亂的資訊……輸入後按 Enter 新增' },
+      { key:'energy_drain', type:'tags', label:'哪些事情就算你做得好，做完也覺得被掏空？',
+        help:'把定位建立在耗竭型的能力上，再成功也走不遠', placeholder:'誠實寫，輸入後按 Enter 新增' },
+      { key:'proud_moment', type:'textarea', label:'過去幾年，最讓你有成就感的一件事是什麼？當時你做對了什麼？',
+        help:'寫成一個有畫面的小故事——成就感的來源，通常指向你真正的優勢', placeholder:'描述那件事的場景、你的做法、以及為什麼它讓你有成就感' },
+      { type:'sectionTitle', label:'別人眼中的你（外部證據）' },
+      { key:'others_seek', type:'textarea', label:'別人最常主動來找你幫什麼忙？',
+        help:'別人用行動投票的，比你自認擅長的更接近市場需求', placeholder:'例如：同事總是拿卡住的提案來找我看、朋友遇到人際難題會先問我……' },
+      { key:'others_praise', type:'text', label:'你常被稱讚、但自己覺得「這沒什麼啊」的能力是什麼？',
+        help:'你覺得理所當然的，往往正是天賦的訊號', placeholder:'例如：把複雜的事講得很簡單、在混亂中保持冷靜……' },
+      { type:'sectionTitle', label:'價值觀' },
+      { key:'values_top', type:'tags', label:'工作裡，對你不可妥協的價值是什麼？（建議寫 3 個以內）',
+        help:'定位若違背這些價值，執行起來會不斷內耗', placeholder:'例如：自主性、成長、影響力、誠實、時間彈性……輸入後按 Enter 新增' },
+    ]},
+
   { id:'present', nav:'現在盤點', title:'現在盤點：找出你的稀缺資產交集',
     subtitle:'真正稀缺、難以被複製的定位，通常來自兩個（以上）世界疊加在同一個人身上，而不是單一專長。這一步，帶你找出這個交集。',
     fields:[
@@ -334,21 +354,36 @@ const STEPS = [
     ]},
 
   { id:'positioning', nav:'利基定位', title:'利基市場重新定位',
-    subtitle:'把定位語彙從抽象、容易與別人重疊的說法，收斂成更具體、能被清楚辨識與付費的專業定位。',
+    subtitle:'把定位語彙從抽象、容易與別人重疊的說法，收斂成更具體、能被清楚辨識的專業定位——不管是對市場、對雇主，還是對合作對象。',
     fields:[
+      { type:'sectionTitle', label:'現況檢查' },
       { key:'old_positioning', type:'text', label:'如果現在請你用一句話描述「你是做什麼的」，你會怎麼說？', placeholder:'先寫下最直覺的答案，不用修飾' },
       { key:'positioning_gap', type:'textarea', label:'這句話，會不會讓你和很多同類型的人聽起來很像？哪裡容易被搞混？',
         placeholder:'誠實寫下這句話目前的問題' },
-      { key:'new_positioning', type:'text', label:'結合上一步找到的稀缺交集，你想聚焦的新方向是什麼？', placeholder:'用一句話描述新的聚焦方向' },
+      { type:'sectionTitle', label:'一句話定位公式' },
+      { type:'staticHtml', html:`
+        <div class="recap-quote" style="margin-top:0;padding:14px 18px;border-left:3px solid var(--gold);background:rgba(203,162,75,.07);font-style:italic;color:var(--text-soft);font-size:14px;border-radius:0 8px 8px 0;">「我幫助【誰】，透過【什麼獨特方法】，讓他們【得到什麼具體改變】。」——把下面三格填好，總結卡會自動幫你組成這句話。</div>
+      `},
+      { key:'help_who', type:'text', label:'【誰】你最想幫助／影響的對象是誰？',
+        help:'越窄越有力——「35 歲以上、卡在管理職的女性業務主管」比「想成長的人」強十倍', placeholder:'一句話描述這群人' },
+      { key:'help_how', type:'text', label:'【方法】你靠什麼獨特的方法或組合做到？',
+        help:'這裡放上一步找到的稀缺交集', placeholder:'例如：業務實戰 × 心理學的整合方法' },
+      { key:'help_change', type:'text', label:'【改變】他們會得到什麼具體、可驗證的改變？',
+        help:'用對方聽得懂的結果來說，不要用你的專業術語', placeholder:'例如：三個月內重新站上業績達標線、找到願意投入五年的方向' },
+      { type:'sectionTitle', label:'收斂新命題' },
+      { key:'new_positioning', type:'text', label:'結合稀缺交集與定位公式，你想聚焦的新方向是什麼？', placeholder:'用一句話描述新的聚焦方向' },
       { key:'elevator_pitch', type:'textarea', label:'30 字內電梯簡報：讓一個完全不認識你的人，聽完就知道要不要找你', maxLength:60,
         placeholder:'一句話，讓陌生人聽完就知道要不要找你' },
       { key:'problem_to_solve', type:'textarea', label:'你真正要解決的是誰的什麼具體問題？成效要怎麼被驗證？',
         placeholder:'越具體越好，避免抽象的形容詞' },
       { key:'identity_name', type:'text', label:'你想被稱為什麼身分？或者，你的方法／系統想取什麼名字？',
         placeholder:'選填，例如：＿＿教練、＿＿顧問、＿＿方法' },
+      { type:'sectionTitle', label:'反定位：說清楚不做什麼' },
+      { key:'anti_positioning', type:'textarea', label:'你「不想」成為哪種人、不想接哪種工作或客戶？',
+        help:'定位的力量一半來自於捨棄——說不清楚「不做什麼」的定位，其實還沒定位', placeholder:'例如：不想做純話術培訓、不接只想要快速話術的客戶、不想再回到純執行的角色……' },
     ]},
 
-  { id:'audience', nav:'目標客群', title:'目標客群雙圈定位',
+  { id:'audience', nav:'目標客群', title:'目標客群雙圈定位', tracks:['brand'],
     subtitle:'核心圈是你的變現主力，外圈是內容擴散與信任累積的基礎盤，兩者透過內容互相靠近。',
     fields:[
       { type:'sectionTitle', label:'核心圈：真正會付費的人' },
@@ -373,7 +408,7 @@ const STEPS = [
         placeholder:'這個答案，通常就是你的差異化定位' },
     ]},
 
-  { id:'engines', nav:'商業模式', title:'三引擎商業模式設計',
+  { id:'engines', nav:'商業模式', title:'三引擎商業模式設計', tracks:['brand'],
     subtitle:'一對一服務負責驗證方法論，規模化產品負責槓桿放大，機構／企業合作負責放大信任與單位報酬——三者互相餵養，不是三條各自獨立的產品線。',
     fields:[
       { type:'sectionTitle', label:'引擎一・一對一／小班服務（信任驗證引擎）' },
@@ -397,7 +432,7 @@ const STEPS = [
         placeholder:'例如：一對一的轉化故事成為產品與合作的素材；合作接觸到的人流向一對一或產品……' },
     ]},
 
-  { id:'pricing', nav:'定價與獲客', title:'定價策略與早期獲客',
+  { id:'pricing', nav:'定價與獲客', title:'定價策略與早期獲客', tracks:['brand'],
     subtitle:'用你稀缺交集所支撐的專業行情定價，而不是用最擁擠那個類別的行情自我壓低。',
     fields:[
       { key:'pricing_reference', type:'radio', label:'你想用哪個參照系定價？',
@@ -412,19 +447,38 @@ const STEPS = [
       { key:'confirm_boundary_pricing', type:'checkbox', label:'我理解並會避免使用現職雇主的客戶名單或商業網絡，作為個人品牌的獲客渠道' },
     ]},
 
+  { id:'career', nav:'職涯方向', title:'職涯方向定位', tracks:['career'],
+    subtitle:'把前面找到的優勢與定位，落到具體的職涯選擇上：先看清楚理想的樣子，攤開可能的路徑，再用低成本的小實驗驗證——而不是靠想像下重大決定。',
+    fields:[
+      { type:'sectionTitle', label:'理想的終點畫面' },
+      { key:'ideal_worklife', type:'textarea', tall:true, label:'想像三年後理想的工作日常：你在做什麼、跟誰工作、一天怎麼過？',
+        help:'不要寫職稱，寫「一天的畫面」——很多人要的其實不是某個職位，而是某種工作方式', placeholder:'例如：早上不用打卡、一週三天做深度的顧問工作、有一部分收入不依賴工時……' },
+      { type:'sectionTitle', label:'攤開可能的路徑' },
+      { key:'path_a', type:'text', label:'路徑 A', placeholder:'例如：留在現職深耕，往上或橫向發展' },
+      { key:'path_b', type:'text', label:'路徑 B', placeholder:'例如：轉換產業或角色' },
+      { key:'path_c', type:'text', label:'路徑 C（選填）', placeholder:'例如：獨立接案／創業／混合模式' },
+      { key:'path_criteria', type:'chips', label:'評估這些路徑時，對你最重要的標準是什麼？（建議選 3 個）',
+        options:['收入潛力','自主性','成長空間','影響力','穩定性','時間彈性','成就感','與價值觀一致'] },
+      { key:'path_pick', type:'textarea', label:'用上面的標準逐一檢視後，你目前最傾向哪條路徑？為什麼？',
+        placeholder:'寫下你的傾向與理由——不用是最終答案，這只是目前的假設' },
+      { type:'sectionTitle', label:'用小實驗驗證，而不是用想像決定' },
+      { key:'career_experiment', type:'textarea', label:'設計一個「兩週內、低成本」就能完成的小實驗，來驗證這條路徑',
+        help:'目標不是成功，是取得真實資訊——實驗失敗也是有價值的答案', placeholder:'例如：約三位已經在那條路上的人深聊、接一個小案子試水溫、對外發表三篇該主題的內容看反應……' },
+    ]},
+
   { id:'roadmap', nav:'時間軸與邊界', title:'分階段時間軸與風險邊界',
     subtitle:'漸進式、以本業為主的節奏，確保計畫可以真實執行，而不是另一個容易半途而廢的宏大願景。',
     fields:[
-      { type:'sectionTitle', label:'第一至二個月・方法論命名與基礎建設' },
-      { key:'stage0_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：把過去累積的知識與經驗收斂成一套可以命名、可以說明的方法論' },
-      { type:'sectionTitle', label:'第三至五個月・小規模試點' },
-      { key:'stage1_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：邀請幾位種子客戶，取得誠實回饋與轉化故事' },
-      { type:'sectionTitle', label:'第六至九個月・正式開放服務，啟動規模化產品設計' },
-      { key:'stage2_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：依種子客戶回饋調整方法論，開始測試機構合作水溫' },
-      { type:'sectionTitle', label:'第九至十二個月・規模化產品上線，切入機構合作' },
-      { key:'stage3_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：先導班上線，主動接觸潛在合作窗口' },
+      { type:'sectionTitle', label:'第一至二個月・收斂方向與基礎準備' },
+      { key:'stage0_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：把過去累積的知識與經驗收斂成一套可以說明的方向，或完成職涯小實驗的第一步' },
+      { type:'sectionTitle', label:'第三至五個月・小規模驗證' },
+      { key:'stage1_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：邀請幾位種子客戶取得回饋，或完成兩到三個職涯小實驗' },
+      { type:'sectionTitle', label:'第六至九個月・依驗證結果擴大投入' },
+      { key:'stage2_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：依回饋調整方法與方向，開始更正式地對外溝通新定位' },
+      { type:'sectionTitle', label:'第九至十二個月・正式啟動下一階段' },
+      { key:'stage3_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：產品上線／切入合作，或正式啟動職涯轉換' },
       { type:'sectionTitle', label:'十二個月之後・檢視成果，決定投入強度' },
-      { key:'stage4_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：全面檢視三引擎驗證結果，決定下一階段投入比例' },
+      { key:'stage4_notes', type:'textarea', label:'你的行動筆記', placeholder:'例：全面檢視這一年的驗證結果，決定下一階段的投入比例與取捨' },
       { type:'sectionTitle', label:'時間與角色邊界' },
       { key:'weekly_time_cap', type:'range', label:'每週投入上限（小時）', min:1, max:15, step:1, def:5, unit:' 小時' },
       { key:'boundary_1', type:'checkbox', label:'對外溝通時，我能清楚區隔「正職身分」與「個人品牌／教練／講師」身分' },
@@ -621,6 +675,13 @@ function renderStepFields(step, host){
 --------------------------------------------------------- */
 let currentIndex = 0;
 
+/* Steps without a `tracks` property show for everyone; steps tagged with
+   tracks only show when the chosen track matches (or track is 'both'). */
+function visibleSteps(){
+  const t = getVal('track','both');
+  return STEPS.filter(s => !s.tracks || t==='both' || s.tracks.includes(t));
+}
+
 function stepCompleteness(step){
   if(!step.fields) return 0;
   const relevant = step.fields.filter(f=>f.key);
@@ -637,9 +698,10 @@ function stepCompleteness(step){
 function renderSidebar(){
   const ul = document.getElementById('sideSteps');
   ul.innerHTML='';
-  const formSteps = STEPS.filter(s=>s.fields);
+  const vs = visibleSteps();
+  const formSteps = vs.filter(s=>s.fields);
   let totalDone = 0;
-  STEPS.forEach((step, i)=>{
+  vs.forEach((step, i)=>{
     const done = step.fields ? stepCompleteness(step) >= 0.6 : false;
     if(done) totalDone++;
     const li = el('li','side-step' + (i===currentIndex?' active':'') + (done && i!==currentIndex ? ' done':''));
@@ -652,12 +714,12 @@ function renderSidebar(){
   const pct = Math.round((totalDone/formSteps.length)*100);
   document.getElementById('progressFillSide').style.width = pct + '%';
   document.getElementById('progressLabelSide').textContent = pct===0 ? '尚未開始' : (pct===100 ? '已完成整套工作坊' : '完成度 ' + pct + '%');
-  document.getElementById('pctLabel').textContent = Math.round((currentIndex/(STEPS.length-1))*100) + '%';
-  document.getElementById('crumbTitle').textContent = STEPS[currentIndex].id==='intro' ? '起點' : (STEPS[currentIndex].id==='summary' ? '總結' : STEPS[currentIndex].nav);
+  document.getElementById('pctLabel').textContent = Math.round((currentIndex/(vs.length-1))*100) + '%';
+  document.getElementById('crumbTitle').textContent = vs[currentIndex].id==='intro' ? '起點' : (vs[currentIndex].id==='summary' ? '總結' : vs[currentIndex].nav);
 }
 
 function goTo(i){
-  currentIndex = Math.max(0, Math.min(STEPS.length-1, i));
+  currentIndex = Math.max(0, Math.min(visibleSteps().length-1, i));
   renderSidebar();
   renderContent();
   window.scrollTo({top:0, behavior:'smooth'});
@@ -666,14 +728,15 @@ function goTo(i){
 function renderContent(){
   const content = document.getElementById('content');
   content.innerHTML='';
-  const step = STEPS[currentIndex];
+  const vs = visibleSteps();
+  const step = vs[currentIndex];
 
   if(step.id === 'intro'){ renderIntro(content); return; }
   if(step.id === 'summary'){ renderSummary(content); return; }
 
   const panel = el('div','step-panel');
   const header = el('div','step-header');
-  header.appendChild(el('div','eyebrow', 'STEP ' + currentIndex + ' / ' + (STEPS.length-2)));
+  header.appendChild(el('div','eyebrow', 'STEP ' + currentIndex + ' / ' + (vs.length-2)));
   header.appendChild(el('h2', null, step.title));
   header.appendChild(el('p', null, step.subtitle));
   panel.appendChild(header);
@@ -683,7 +746,7 @@ function renderContent(){
   const actions = el('div','actions-row');
   const backBtn = el('button','btn btn-ghost','← 上一步');
   backBtn.addEventListener('click', ()=> goTo(currentIndex-1));
-  const nextBtn = el('button','btn btn-primary', currentIndex === STEPS.length-2 ? '完成，查看總結 →' : '下一步 →');
+  const nextBtn = el('button','btn btn-primary', currentIndex === vs.length-2 ? '完成，查看總結 →' : '下一步 →');
   nextBtn.addEventListener('click', ()=> goTo(currentIndex+1));
   actions.appendChild(backBtn);
   actions.appendChild(nextBtn);
@@ -702,13 +765,13 @@ function renderIntro(content){
   const hero = el('div','hero');
   const copy = el('div','hero-copy');
   copy.appendChild(el('div','eyebrow','POSITIONING COMPASS · SELF-DISCOVERY LAB'));
-  copy.appendChild(el('h1', null, '個人品牌重新定位<br>× 商業模式設計工作坊'));
-  copy.appendChild(el('p','sub','透過一連串引導式提問，重新盤點你的過去、現在與未來，找出別人拿不走的稀缺價值，設計出屬於你自己的商業模式。'));
+  copy.appendChild(el('h1', null, '個人品牌 × 職涯方向<br>重新定位工作坊'));
+  copy.appendChild(el('p','sub','透過一連串引導式提問，重新盤點你的過去、現在與未來，找出別人拿不走的稀缺價值——不管你想打造的是個人品牌，還是下一段職涯。'));
   const meta = el('div','meta-row');
   meta.innerHTML = `
-    <span>預計時間　<b>20–30 分鐘</b></span>
+    <span>預計時間　<b>20–40 分鐘</b></span>
     <span>資料儲存　<b>只留在你的瀏覽器，不會上傳到任何伺服器</b></span>
-    <span>適用對象　<b>任何想重新設計個人品牌與商業模式的人</b></span>
+    <span>適用對象　<b>想重新定位個人品牌、或釐清職涯方向的人</b></span>
   `;
   copy.appendChild(meta);
   const startBtn = el('button','btn btn-primary btn-lg','開始重新定位 →');
@@ -722,11 +785,38 @@ function renderIntro(content){
 
   wrap.appendChild(hero);
 
+  // Track chooser — filters which steps appear in the flow
+  const trackCard = el('div','field-card');
+  const th = el('div','field-card-header');
+  th.appendChild(el('h3',null,'你這次最想解決的是什麼？'));
+  th.appendChild(el('div','note','選擇後左側步驟會自動調整，隨時可回來更改'));
+  trackCard.appendChild(th);
+  const trackOpts = [
+    { v:'brand',  t:'打造個人品牌並變現', d:'完整走過品牌定位、目標客群、商業模式與定價設計' },
+    { v:'career', t:'釐清職涯方向',       d:'聚焦自我探索、優勢定位與職涯路徑選擇，跳過商業變現的步驟' },
+    { v:'both',   t:'兩者都想',           d:'走完全部步驟：品牌、變現與職涯路徑一次梳理' },
+  ];
+  const trackGroup = el('div','radio-group');
+  const curTrack = getVal('track','both');
+  trackOpts.forEach(o=>{
+    const row = el('div','radio-option' + (curTrack===o.v ? ' selected':''));
+    row.innerHTML = '<span><b style="color:var(--gold-bright);">' + o.t + '</b><br><span style="font-size:12.5px;color:var(--text-mute);">' + o.d + '</span></span>';
+    row.addEventListener('click', ()=>{
+      setVal('track', o.v);
+      [...trackGroup.children].forEach(c=>c.classList.remove('selected'));
+      row.classList.add('selected');
+      renderSidebar();
+    });
+    trackGroup.appendChild(row);
+  });
+  trackCard.appendChild(trackGroup);
+  wrap.appendChild(trackCard);
+
   const howto = el('div','field-card');
   const hh = el('div','field-card-header');
   hh.appendChild(el('h3',null,'這套工作坊怎麼用'));
   howto.appendChild(hh);
-  howto.appendChild(el('p',null,'接下來會走過七個階段：回顧過去、現在盤點（稀缺交集）、利基市場重新定位、目標客群、三引擎商業模式、定價與獲客、時間軸與風險邊界。每一題都設計成問句，請寫下你自己的真實答案——沒有標準答案，也沒有人會看到你的回答。如果一時不知道從哪裡講起，第一步也可以先隨意寫一段自由發揮的文字，再回頭整理。所有內容都自動存在這個瀏覽器裡，你可以隨時關閉、分次填寫，回來時進度會保留。走完之後，會為你生成一張完整的「品牌定位與商業模式卡」，並根據你的回答自動組出幾個可以直接使用的內容標題草稿，全部都可以下載或列印。'));
+  howto.appendChild(el('p',null,'流程依你上面的選擇而定：回顧過去、自我探索（能量／價值／別人眼中的你）、現在盤點（稀缺交集）、利基定位是每個人都會走的核心；選「品牌變現」會接著走目標客群、三引擎商業模式、定價與獲客；選「職涯方向」則走職涯路徑設計；最後都會收在時間軸與風險邊界。每一題都設計成問句，請寫下你自己的真實答案——沒有標準答案，也沒有人會看到你的回答。如果一時不知道從哪裡講起，第一步也可以先隨意寫一段自由發揮的文字，再回頭整理。所有內容都自動存在這個瀏覽器裡，你可以隨時關閉、分次填寫，回來時進度會保留。走完之後，會為你生成一張完整的「定位與行動卡」，並根據你的回答自動組出幾個可以直接使用的內容標題草稿，全部都可以下載或列印。'));
   wrap.appendChild(howto);
 
   content.appendChild(wrap);
@@ -783,34 +873,67 @@ function generateTopics(){
   if(e2Topic) push(`第一次接觸「${e2Topic}」的人，通常會先問我什麼？`);
   const achieve = textOr('experience_achieve','');
   if(achieve) push(`「${shortText(achieve,26)}」背後，其實藏著這個關鍵動作`);
-  return topics.slice(0, 8);
+  const othersSeek = textOr('others_seek','');
+  if(othersSeek) push(`身邊的人最常來找我的一件事：${shortText(othersSeek,26)}——我通常怎麼做？`);
+  const proudMoment = textOr('proud_moment','');
+  if(proudMoment) push(`說一個我最有成就感的時刻：${shortText(proudMoment,28)}`);
+  const othersPraise = textOr('others_praise','');
+  if(othersPraise) push(`我一直覺得「${shortText(othersPraise,22)}」沒什麼，直到我發現別人做不到`);
+  return topics.slice(0, 10);
 }
 
 function renderSummary(content){
   const wrap = el('div', null);
   const header = el('div','step-header');
   header.appendChild(el('div','eyebrow','POSITIONING COMPASS · YOUR CANVAS'));
-  header.appendChild(el('h2',null,'你的品牌定位與商業模式卡'));
-  header.appendChild(el('p',null,'這是根據你剛才每一步的回答，自動整理出的定位與商業模式摘要。可以隨時回到前面的步驟調整，這裡會即時更新。'));
+  header.appendChild(el('h2',null,'你的定位與行動卡'));
+  header.appendChild(el('p',null,'這是根據你剛才每一步的回答，自動整理出的定位與行動摘要。可以隨時回到前面的步驟調整，這裡會即時更新。'));
   wrap.appendChild(header);
 
-  // 1. 品牌命題
+  const track = getVal('track','both');
+  let secNum = 0;
+  const secTitle = (t)=> '<span class="idx">' + String(++secNum).padStart(2,'0') + '</span> ' + t;
+
+  // 1. 定位命題
   const s1 = el('div','summary-section');
-  s1.appendChild(el('h3',null,'<span class="idx">01</span> 品牌命題'));
+  s1.appendChild(el('h3',null,secTitle('定位命題')));
   const c1 = el('div','summary-card');
   const g1 = el('div','summary-grid');
+  const stWho = textOr('help_who',''), stHow = textOr('help_how',''), stChange = textOr('help_change','');
+  const stBox = el('div','summary-item'); stBox.style.gridColumn = '1 / -1';
+  stBox.appendChild(el('h5',null,'一句話定位'));
+  const stComplete = stWho && stHow && stChange;
+  stBox.appendChild(el('p', stComplete ? null : 'empty',
+    stComplete ? ('我幫助 ' + stWho + '，透過 ' + stHow + '，讓他們 ' + stChange + '。') : '（完成「一句話定位公式」的三格後，會自動組成這句話）'));
+  g1.appendChild(stBox);
   g1.appendChild(summaryItem('舊命題','old_positioning'));
   g1.appendChild(summaryItem('新命題','new_positioning'));
   g1.appendChild(summaryItem('30 字電梯簡報','elevator_pitch'));
   g1.appendChild(summaryItem('要解決的問題','problem_to_solve'));
   g1.appendChild(summaryItem('你的身分／方法論命名','identity_name'));
+  g1.appendChild(summaryItem('反定位（不做什麼）','anti_positioning'));
   c1.appendChild(g1);
   s1.appendChild(c1);
   wrap.appendChild(s1);
 
-  // 2. 稀缺資產交集
+  // 2. 自我探索證據
+  const sSelf = el('div','summary-section');
+  sSelf.appendChild(el('h3',null,secTitle('自我探索證據')));
+  const cSelf = el('div','summary-card');
+  const gSelf = el('div','summary-grid');
+  gSelf.appendChild(summaryItem('做了更有能量的事','energy_gain'));
+  gSelf.appendChild(summaryItem('做了會被掏空的事','energy_drain'));
+  gSelf.appendChild(summaryItem('別人最常來求助的事','others_seek'));
+  gSelf.appendChild(summaryItem('常被稱讚的隱形能力','others_praise'));
+  gSelf.appendChild(summaryItem('不可妥協的價值','values_top'));
+  gSelf.appendChild(summaryItem('最有成就感的一件事','proud_moment'));
+  cSelf.appendChild(gSelf);
+  sSelf.appendChild(cSelf);
+  wrap.appendChild(sSelf);
+
+  // 3. 稀缺資產交集
   const s2 = el('div','summary-section');
-  s2.appendChild(el('h3',null,'<span class="idx">02</span> 稀缺資產交集'));
+  s2.appendChild(el('h3',null,secTitle('稀缺資產交集')));
   const c2 = el('div','summary-card');
   const g2 = el('div','summary-grid');
   g2.appendChild(summaryItem('實戰年資','experience_years'));
@@ -827,9 +950,10 @@ function renderSummary(content){
   s2.appendChild(c2);
   wrap.appendChild(s2);
 
-  // 3. 目標客群
+  // 目標客群／商業模式／定價 — 只在品牌變現路線顯示
+  if(track!=='career'){
   const s3 = el('div','summary-section');
-  s3.appendChild(el('h3',null,'<span class="idx">03</span> 目標客群'));
+  s3.appendChild(el('h3',null,secTitle('目標客群')));
   const c3 = el('div','summary-card');
   const g3 = el('div','summary-grid');
   const ageMin = textOr('core_age_min','—'); const ageMax = textOr('core_age_max','—');
@@ -844,9 +968,9 @@ function renderSummary(content){
   s3.appendChild(c3);
   wrap.appendChild(s3);
 
-  // 4. 三引擎
+  // 三引擎
   const s4 = el('div','summary-section');
-  s4.appendChild(el('h3',null,'<span class="idx">04</span> 三引擎商業模式'));
+  s4.appendChild(el('h3',null,secTitle('三引擎商業模式')));
   const c4 = el('div','summary-card');
   const engines = el('div','summary-engines');
   const e1 = el('div','engine-mini');
@@ -875,9 +999,9 @@ function renderSummary(content){
   s4.appendChild(c4);
   wrap.appendChild(s4);
 
-  // 5. 定價與獲客
+  // 定價與獲客
   const s5 = el('div','summary-section');
-  s5.appendChild(el('h3',null,'<span class="idx">05</span> 定價與早期獲客'));
+  s5.appendChild(el('h3',null,secTitle('定價與早期獲客')));
   const c5 = el('div','summary-card');
   const g5 = el('div','summary-grid');
   g5.appendChild(summaryItem('定價參照系','pricing_reference'));
@@ -887,10 +1011,33 @@ function renderSummary(content){
   c5.appendChild(g5);
   s5.appendChild(c5);
   wrap.appendChild(s5);
+  } // end brand-only sections
 
-  // 6. 時間軸與邊界
+  // 職涯方向 — 只在職涯路線（或兩者都要）顯示
+  if(track!=='brand'){
+    const sc = el('div','summary-section');
+    sc.appendChild(el('h3',null,secTitle('職涯方向')));
+    const cc = el('div','summary-card');
+    const gc = el('div','summary-grid');
+    gc.appendChild(summaryItem('三年後的理想工作日常','ideal_worklife'));
+    gc.appendChild(summaryItem('路徑 A','path_a'));
+    gc.appendChild(summaryItem('路徑 B','path_b'));
+    gc.appendChild(summaryItem('路徑 C','path_c'));
+    gc.appendChild(summaryItem('評估標準','path_criteria'));
+    gc.appendChild(summaryItem('目前傾向的路徑','path_pick'));
+    const expBox = el('div','summary-item'); expBox.style.gridColumn = '1 / -1';
+    expBox.appendChild(el('h5',null,'兩週驗證小實驗'));
+    const expVal = textOr('career_experiment','（尚未填寫）');
+    expBox.appendChild(el('p', expVal==='（尚未填寫）'?'empty':null, expVal));
+    gc.appendChild(expBox);
+    cc.appendChild(gc);
+    sc.appendChild(cc);
+    wrap.appendChild(sc);
+  }
+
+  // 時間軸與邊界
   const s6 = el('div','summary-section');
-  s6.appendChild(el('h3',null,'<span class="idx">06</span> 時間軸與風險邊界'));
+  s6.appendChild(el('h3',null,secTitle('時間軸與風險邊界')));
   const c6 = el('div','summary-card');
   const g6 = el('div','summary-grid');
   g6.appendChild(summaryItem('第一至二月','stage0_notes'));
@@ -908,10 +1055,10 @@ function renderSummary(content){
   s6.appendChild(c6);
   wrap.appendChild(s6);
 
-  // 7. 選題規劃
+  // 選題規劃
   const topics = generateTopics();
   const s7 = el('div','summary-section');
-  s7.appendChild(el('h3',null,'<span class="idx">07</span> 選題規劃'));
+  s7.appendChild(el('h3',null,secTitle('選題規劃')));
   const c7 = el('div','summary-card');
   if(topics.length){
     c7.appendChild(el('p',null,'這些題目直接用你剛才自己的答案組出來，可以修改後直接當作內容標題使用：'));
@@ -954,12 +1101,23 @@ function downloadSummary(){
   lines.push('生成日期：' + new Date().toLocaleDateString('zh-TW'));
   lines.push('='.repeat(50));
 
-  lines.push('\n【一、品牌命題】');
+  const dlWho = textOr('help_who',''), dlHow = textOr('help_how',''), dlChange = textOr('help_change','');
+  lines.push('\n【一、定位命題】');
+  lines.push('一句話定位：' + ((dlWho && dlHow && dlChange) ? ('我幫助 ' + dlWho + '，透過 ' + dlHow + '，讓他們 ' + dlChange + '。') : '（未完成定位公式）'));
   lines.push('舊命題：' + textOr('old_positioning','（未填寫）'));
   lines.push('新命題：' + textOr('new_positioning','（未填寫）'));
   lines.push('30字電梯簡報：' + textOr('elevator_pitch','（未填寫）'));
   lines.push('要解決的問題：' + textOr('problem_to_solve','（未填寫）'));
   lines.push('身分／方法論命名：' + textOr('identity_name','（未填寫）'));
+  lines.push('反定位（不做什麼）：' + textOr('anti_positioning','（未填寫）'));
+
+  lines.push('\n【一之二、自我探索證據】');
+  lines.push('做了更有能量的事：' + textOr('energy_gain','（未填寫）'));
+  lines.push('做了會被掏空的事：' + textOr('energy_drain','（未填寫）'));
+  lines.push('別人最常來求助的事：' + textOr('others_seek','（未填寫）'));
+  lines.push('常被稱讚的隱形能力：' + textOr('others_praise','（未填寫）'));
+  lines.push('不可妥協的價值：' + textOr('values_top','（未填寫）'));
+  lines.push('最有成就感的一件事：' + textOr('proud_moment','（未填寫）'));
 
   lines.push('\n【二、稀缺資產交集】');
   lines.push('實戰年資：' + textOr('experience_years','（未填寫）'));
@@ -986,6 +1144,13 @@ function downloadSummary(){
   lines.push('定價參照系：' + textOr('pricing_reference','（未填寫）'));
   lines.push('低摩擦力入門產品：' + textOr('entry_offer','（未填寫）'));
   lines.push('獲客渠道：' + textOr('acquisition_channels','（未填寫）'));
+
+  lines.push('\n【五之二、職涯方向】');
+  lines.push('三年後的理想工作日常：' + textOr('ideal_worklife','（未填寫）'));
+  lines.push('路徑 A：' + textOr('path_a','（未填寫）') + '｜路徑 B：' + textOr('path_b','（未填寫）') + '｜路徑 C：' + textOr('path_c','（未填寫）'));
+  lines.push('評估標準：' + textOr('path_criteria','（未填寫）'));
+  lines.push('目前傾向的路徑：' + textOr('path_pick','（未填寫）'));
+  lines.push('兩週驗證小實驗：' + textOr('career_experiment','（未填寫）'));
 
   lines.push('\n【六、時間軸與風險邊界】');
   lines.push('第一至二月：' + textOr('stage0_notes','（未填寫）'));
