@@ -216,6 +216,18 @@
 
   footer.sig{margin-top:50px;padding-top:22px;border-top:1px solid var(--border-soft);font-size:12px;color:var(--text-mute);font-style:italic;}
 
+  /* ---------- AI 訪談分析 ---------- */
+  .report-box{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;line-height:1.85;font-size:14.5px;color:var(--text-soft);}
+  .report-box h1{font-family:var(--serif);color:var(--gold-bright);font-size:24px;margin:0 0 12px;}
+  .report-box h2{font-family:var(--serif);color:var(--gold-bright);font-size:19px;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border-soft);}
+  .report-box h3{color:var(--gold);font-size:15px;margin:16px 0 6px;}
+  .report-box ul,.report-box ol{margin:6px 0;padding-left:22px;}
+  .report-box li{margin-bottom:5px;}
+  .status-line{font-family:var(--mono);font-size:12.5px;color:var(--gold);margin-top:10px;min-height:18px;}
+  .status-line.err{color:var(--warn);}
+  .btn-mic.recording{background:#6B2A22;border-color:#C97B5B;color:#F5D9CB;}
+  .import-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+
   @media print{
     body{background:#fff;color:#1a1a1a;}
     .sidebar,.topbar,.actions-row,.final-actions,#introStep{display:none !important;}
@@ -285,6 +297,8 @@ function getVal(key, fallback){ return (state[key] === undefined || state[key] =
 --------------------------------------------------------- */
 const STEPS = [
   { id:'intro', nav:'起點' },
+
+  { id:'import', nav:'AI 訪談分析' },
 
   { id:'past', nav:'回顧過去', title:'回顧過去：你的品牌資產盤點',
     subtitle:'重新定位不是推翻過去，而是誠實盤點你已經累積了什麼、又卡在哪裡——從已有的資產裡，找出真正值得放大的部分。以下問題沒有標準答案，寫下你自己的真實經驗即可。',
@@ -719,6 +733,7 @@ function renderSidebar(){
 }
 
 function goTo(i){
+  stopDictation();
   currentIndex = Math.max(0, Math.min(visibleSteps().length-1, i));
   renderSidebar();
   renderContent();
@@ -732,6 +747,7 @@ function renderContent(){
   const step = vs[currentIndex];
 
   if(step.id === 'intro'){ renderIntro(content); return; }
+  if(step.id === 'import'){ renderImport(content); return; }
   if(step.id === 'summary'){ renderSummary(content); return; }
 
   const panel = el('div','step-panel');
@@ -753,6 +769,366 @@ function renderContent(){
   panel.appendChild(actions);
 
   content.appendChild(panel);
+}
+
+/* ---------------------------------------------------------
+   AI 訪談分析 — 匯入素材 + Claude API 生成定位報告
+   （選用功能：素材只在按下「生成」時送到 Anthropic API，
+     其餘所有資料仍只存在使用者自己的瀏覽器）
+--------------------------------------------------------- */
+const AI_KEY_STORAGE = 'pc_anthropic_key';
+
+/* 去除 SRT / VTT 字幕檔的時間軸與編號，只留下對話文字 */
+function parseSubtitleText(raw){
+  return raw.split(/\r?\n/).filter(line=>{
+    const t = line.trim();
+    if(!t) return false;
+    if(/^WEBVTT/i.test(t)) return false;
+    if(/^\d+$/.test(t)) return false;
+    if(/-->/.test(t)) return false;
+    return true;
+  }).join('\n');
+}
+
+/* 麥克風即時口述（Web Speech API，zh-TW） */
+let activeRecog = null;
+function stopDictation(){
+  if(activeRecog){ try{ activeRecog.stop(); }catch(e){} activeRecog = null; }
+}
+
+/* 極簡 Markdown 轉 HTML（標題／清單／粗體），先做 HTML escape */
+function mdToHtml(md){
+  const esc = s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const bold = s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const lines = String(md||'').split(/\r?\n/);
+  let html = '', inList = false;
+  const closeList = ()=>{ if(inList){ html += '</ul>'; inList = false; } };
+  lines.forEach(raw=>{
+    const line = raw.trim();
+    if(!line){ closeList(); return; }
+    let m;
+    if((m = line.match(/^###\s+(.*)/))){ closeList(); html += '<h3>'+bold(esc(m[1]))+'</h3>'; }
+    else if((m = line.match(/^##\s+(.*)/))){ closeList(); html += '<h2>'+bold(esc(m[1]))+'</h2>'; }
+    else if((m = line.match(/^#\s+(.*)/))){ closeList(); html += '<h1>'+bold(esc(m[1]))+'</h1>'; }
+    else if((m = line.match(/^(?:[-*]|\d+\.)\s+(.*)/))){
+      if(!inList){ html += '<ul>'; inList = true; }
+      html += '<li>'+bold(esc(m[1]))+'</li>';
+    }
+    else { closeList(); html += '<p style="margin:6px 0;">'+bold(esc(line))+'</p>'; }
+  });
+  closeList();
+  return html;
+}
+
+/* 報告的 JSON 輸出結構（structured outputs） */
+const REPORT_FIELD_KEYS_TEXT = ['intersection','help_who','help_how','help_change','new_positioning','elevator_pitch','problem_to_solve','identity_name','core_who','outer_desc','diff_you','others_seek','others_praise','proud_moment','experience_roles','experience_achieve','entry_offer','e2_topic','ideal_worklife','career_experiment'];
+const REPORT_FIELD_KEYS_ARRAY = ['second_domain','energy_gain','energy_drain','values_top','core_pain'];
+function buildReportSchema(){
+  const props = {};
+  REPORT_FIELD_KEYS_TEXT.forEach(k=>{ props[k] = {type:'string'}; });
+  REPORT_FIELD_KEYS_ARRAY.forEach(k=>{ props[k] = {type:'array', items:{type:'string'}}; });
+  return {
+    type:'object', additionalProperties:false, required:['report','fields'],
+    properties:{
+      report:{ type:'string', description:'完整定位分析報告，Markdown 格式，繁體中文' },
+      fields:{ type:'object', additionalProperties:false,
+        required: REPORT_FIELD_KEYS_TEXT.concat(REPORT_FIELD_KEYS_ARRAY),
+        properties: props },
+    },
+  };
+}
+
+const REPORT_SYSTEM_PROMPT = `你是一位資深的個人品牌與職涯定位顧問。使用者會提供一段面談逐字稿、訪談紀錄或自述素材，請你從中梳理出這個人的定位與商業模式建議。
+
+嚴格原則：
+- 只使用素材中真實出現的內容，具體引用其中的數字、事件與畫面；資訊不足的部分留空，絕對不要編造事實。
+- 全部使用繁體中文（台灣用語）。
+- 人設標籤要具體到有畫面（例如「教了八年英文」「庫存超過580瓶」），避免空泛形容詞。
+
+report 欄位請輸出 Markdown 格式的完整報告，結構如下：
+# 定位分析報告
+## 一、人設標籤（12-20 條，具體事實）
+## 二、稀缺資產交集（這個人身上少見的能力組合）
+## 三、一句話定位（格式：我幫助【誰】，透過【方法】，讓他們【改變】；若素材不足請給 2-3 個候選版本）
+## 四、目標對象與核心痛點
+## 五、差異化位置（對比市場上的典型角色）
+## 六、變現／職涯方向建議（依素材中透露的意向）
+## 七、選題規劃（15-20 個可直接使用的內容標題，取材自素材中的具體故事）
+## 八、接下來兩週的行動建議
+
+fields 欄位是要自動填入工作坊表單的建議答案，每個 key 對應一題；只填素材足以支撐的答案，不足就給空字串或空陣列。`;
+
+function getAiKey(){ try{ return localStorage.getItem(AI_KEY_STORAGE) || ''; }catch(e){ return ''; } }
+
+async function generateReport(transcript, key, onStatus){
+  const body = {
+    model: 'claude-opus-4-8',
+    max_tokens: 16000,
+    stream: true,
+    thinking: {type:'adaptive'},
+    system: REPORT_SYSTEM_PROMPT,
+    output_config: { format: { type:'json_schema', schema: buildReportSchema() } },
+    messages: [{ role:'user', content: '以下是訪談／自述素材，請生成定位分析報告與表單建議答案：\n\n' + transcript }],
+  };
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{
+      'content-type':'application/json',
+      'x-api-key': key,
+      'anthropic-version':'2023-06-01',
+      'anthropic-dangerous-direct-browser-access':'true',
+    },
+    body: JSON.stringify(body),
+  });
+  if(!resp.ok){
+    const errText = await resp.text();
+    let msg = 'API 錯誤（' + resp.status + '）';
+    try{ msg += '：' + (JSON.parse(errText).error || {}).message; }catch(e){ msg += '：' + errText.slice(0,200); }
+    throw new Error(msg);
+  }
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = '', text = '';
+  while(true){
+    const {done, value} = await reader.read();
+    if(done) break;
+    buf += decoder.decode(value, {stream:true});
+    const lines = buf.split('\n');
+    buf = lines.pop();
+    for(const line of lines){
+      if(!line.startsWith('data:')) continue;
+      let ev; try{ ev = JSON.parse(line.slice(5).trim()); }catch(e){ continue; }
+      if(ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta'){
+        text += ev.delta.text;
+        onStatus('分析中…已生成 ' + text.length + ' 字');
+      }
+      if(ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason === 'refusal'){
+        throw new Error('模型拒絕了此請求，請檢查素材內容後再試');
+      }
+      if(ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason === 'max_tokens'){
+        throw new Error('素材過長導致輸出被截斷，請縮短素材後再試');
+      }
+    }
+  }
+  try{ return JSON.parse(text); }
+  catch(e){ throw new Error('回應解析失敗，請再試一次'); }
+}
+
+/* 把 AI 建議填入尚未作答的工作坊欄位（不覆蓋已填寫的內容） */
+function applyAiFields(fields){
+  let applied = 0;
+  REPORT_FIELD_KEYS_TEXT.forEach(k=>{
+    const v = fields[k];
+    if(typeof v === 'string' && v.trim() !== ''){
+      const cur = getVal(k, '');
+      if(!cur || String(cur).trim() === ''){ setVal(k, v.trim()); applied++; }
+    }
+  });
+  REPORT_FIELD_KEYS_ARRAY.forEach(k=>{
+    const v = fields[k];
+    if(Array.isArray(v) && v.length){
+      const cur = getVal(k, []);
+      if(!Array.isArray(cur) || cur.length === 0){ setVal(k, v.map(s=>String(s).trim()).filter(Boolean)); applied++; }
+    }
+  });
+  return applied;
+}
+
+function downloadReportTxt(){
+  const report = getVal('ai_report','');
+  if(!report) return;
+  const blob = new Blob([report], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '定位分析報告_' + new Date().toISOString().slice(0,10) + '.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderImport(content){
+  const wrap = el('div', null);
+  const header = el('div','step-header');
+  header.appendChild(el('div','eyebrow','AI INTERVIEW ANALYSIS · 選用功能'));
+  header.appendChild(el('h2',null,'AI 訪談分析：從語音或文字素材，一鍵生成定位報告'));
+  header.appendChild(el('p',null,'如果你已經有一段面談錄音的逐字稿、訪談紀錄，或想直接用說的——把素材放進來，AI 會生成一份完整的定位分析報告，並把建議答案自動填入後面的工作坊題目（只填你還沒作答的題目，不會覆蓋）。這一步完全可以跳過，直接從「回顧過去」開始也沒問題。'));
+  wrap.appendChild(header);
+
+  /* --- 素材區 --- */
+  const matCard = el('div','field-card');
+  const mh = el('div','field-card-header');
+  mh.appendChild(el('h3',null,'你的素材'));
+  mh.appendChild(el('div','note','逐字稿、訪談紀錄、自述，都可以'));
+  matCard.appendChild(mh);
+
+  const ta = document.createElement('textarea');
+  ta.style.minHeight = '200px';
+  ta.placeholder = '把面談逐字稿或自述文字貼在這裡，或用下面的按鈕匯入檔案／用麥克風口述……';
+  ta.value = getVal('interview_transcript','');
+  const counter = el('div','counter','目前 ' + ta.value.length + ' 字');
+  ta.addEventListener('input', ()=>{
+    setVal('interview_transcript', ta.value);
+    counter.textContent = '目前 ' + ta.value.length + ' 字';
+  });
+  matCard.appendChild(ta);
+  matCard.appendChild(counter);
+
+  const actions = el('div','import-actions');
+
+  // 上傳文字檔
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = '.txt,.md,.srt,.vtt,text/plain';
+  fileInput.style.display = 'none';
+  fileInput.addEventListener('change', ()=>{
+    const f = fileInput.files && fileInput.files[0];
+    if(!f) return;
+    const fr = new FileReader();
+    fr.onload = ()=>{
+      let text = String(fr.result || '');
+      if(/\.(srt|vtt)$/i.test(f.name)) text = parseSubtitleText(text);
+      const cur = getVal('interview_transcript','');
+      const merged = cur ? (cur + '\n\n' + text) : text;
+      setVal('interview_transcript', merged);
+      ta.value = merged;
+      counter.textContent = '目前 ' + merged.length + ' 字';
+    };
+    fr.readAsText(f, 'utf-8');
+    fileInput.value = '';
+  });
+  const uploadBtn = el('button','btn btn-ghost','＋ 上傳文字檔（.txt / .md / .srt / .vtt）');
+  uploadBtn.addEventListener('click', ()=> fileInput.click());
+  actions.appendChild(uploadBtn);
+  actions.appendChild(fileInput);
+
+  // 麥克風口述
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = el('button','btn btn-ghost btn-mic', SR ? '🎙 麥克風口述' : '🎙 此瀏覽器不支援口述');
+  if(!SR){ micBtn.disabled = true; micBtn.title = '請改用電腦版 Chrome 或 Edge'; }
+  else{
+    micBtn.addEventListener('click', ()=>{
+      if(activeRecog){ stopDictation(); micBtn.classList.remove('recording'); micBtn.textContent = '🎙 麥克風口述'; return; }
+      const r = new SR();
+      r.lang = 'zh-TW'; r.continuous = true; r.interimResults = false;
+      r.onresult = (e)=>{
+        let addition = '';
+        for(let i = e.resultIndex; i < e.results.length; i++){
+          if(e.results[i].isFinal) addition += e.results[i][0].transcript;
+        }
+        if(addition){
+          const merged = (getVal('interview_transcript','') + addition + '，').trim();
+          setVal('interview_transcript', merged);
+          ta.value = merged;
+          counter.textContent = '目前 ' + merged.length + ' 字';
+        }
+      };
+      r.onend = ()=>{ if(activeRecog === r){ activeRecog = null; micBtn.classList.remove('recording'); micBtn.textContent = '🎙 麥克風口述'; } };
+      r.onerror = r.onend;
+      activeRecog = r;
+      r.start();
+      micBtn.classList.add('recording');
+      micBtn.textContent = '⏹ 停止口述（錄音中…）';
+    });
+  }
+  actions.appendChild(micBtn);
+  matCard.appendChild(actions);
+
+  matCard.appendChild(el('div', null, `
+    <div class="warn-box" style="margin-top:16px;"><span class="dot"></span><div>手上是<b style="color:#EBCE86;">語音檔</b>（錄音檔／mp3／m4a）？瀏覽器無法直接把音檔轉成文字。建議先用手機內建的錄音轉文字、iOS 聽寫，或會議軟體（Google Meet、Teams）的逐字稿功能轉成文字檔，再上傳到這裡；或按「麥克風口述」直接用說的。</div></div>
+  `));
+  wrap.appendChild(matCard);
+
+  /* --- API 金鑰區 --- */
+  const keyCard = el('div','field-card');
+  const kh = el('div','field-card-header');
+  kh.appendChild(el('h3',null,'Claude API 金鑰'));
+  kh.appendChild(el('div','note','生成報告需要，只存在你的瀏覽器'));
+  keyCard.appendChild(kh);
+  keyCard.appendChild(el('p', null, '到 <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> 建立 API 金鑰後貼到下面。金鑰只儲存在你這台裝置的瀏覽器裡，不會出現在網頁原始碼或任何伺服器上。<b style="color:#EBCE86;">按下「生成報告」時，上面的素材會傳送到 Anthropic（Claude）API 進行分析</b>——這是本工作坊唯一會對外傳送資料的功能，其餘內容全部只存在本機。'));
+  const keyInput = document.createElement('input');
+  keyInput.type = 'password';
+  keyInput.placeholder = 'sk-ant-…';
+  keyInput.value = getAiKey();
+  keyInput.style.marginTop = '10px';
+  keyInput.addEventListener('input', ()=>{ try{ localStorage.setItem(AI_KEY_STORAGE, keyInput.value.trim()); }catch(e){} });
+  keyCard.appendChild(keyInput);
+  const clearKeyBtn = el('button','btn btn-ghost','清除已儲存的金鑰');
+  clearKeyBtn.style.marginTop = '10px';
+  clearKeyBtn.addEventListener('click', ()=>{ try{ localStorage.removeItem(AI_KEY_STORAGE); }catch(e){} keyInput.value=''; });
+  keyCard.appendChild(clearKeyBtn);
+  wrap.appendChild(keyCard);
+
+  /* --- 生成區 --- */
+  const genCard = el('div','field-card');
+  const gh = el('div','field-card-header');
+  gh.appendChild(el('h3',null,'生成定位報告'));
+  genCard.appendChild(gh);
+  const genBtn = el('button','btn btn-primary btn-lg','✨ 一鍵生成定位報告');
+  const status = el('div','status-line','');
+  genBtn.addEventListener('click', async ()=>{
+    stopDictation();
+    const transcript = getVal('interview_transcript','').trim();
+    const key = getAiKey().trim();
+    status.classList.remove('err');
+    if(transcript.length < 100){ status.classList.add('err'); status.textContent = '素材太少（至少約 100 字），多講一點再生成會準確很多'; return; }
+    if(!key){ status.classList.add('err'); status.textContent = '請先在上面填入 Claude API 金鑰'; return; }
+    genBtn.disabled = true;
+    status.textContent = '連線中…（生成通常需要一到數分鐘，請不要關閉頁面）';
+    try{
+      const result = await generateReport(transcript, key, (s)=>{ status.textContent = s; });
+      setVal('ai_report', result.report || '');
+      setVal('ai_fields', result.fields || {});
+      status.textContent = '完成！報告在下方';
+      renderReportBox(result.report || '', result.fields || {});
+    }catch(err){
+      status.classList.add('err');
+      status.textContent = String(err && err.message || err);
+    }
+    genBtn.disabled = false;
+  });
+  genCard.appendChild(genBtn);
+  genCard.appendChild(status);
+  wrap.appendChild(genCard);
+
+  /* --- 報告顯示區 --- */
+  const reportHost = el('div', null);
+  wrap.appendChild(reportHost);
+
+  function renderReportBox(report, fields){
+    reportHost.innerHTML = '';
+    if(!report) return;
+    const sec = el('div','summary-section');
+    sec.appendChild(el('h3',null,'你的定位分析報告'));
+    const box = el('div','report-box');
+    box.innerHTML = mdToHtml(report);
+    sec.appendChild(box);
+    const rActions = el('div','final-actions');
+    const dl = el('button','btn btn-primary','下載報告（.txt）');
+    dl.addEventListener('click', downloadReportTxt);
+    const apply = el('button','btn btn-ghost','把建議答案填入工作坊題目');
+    apply.addEventListener('click', ()=>{
+      const n = applyAiFields(fields || getVal('ai_fields',{}) || {});
+      apply.textContent = n > 0 ? ('已填入 ' + n + ' 題（原本已作答的不會被覆蓋）') : '沒有可填入的新答案（題目都已作答）';
+      renderSidebar();
+    });
+    rActions.appendChild(dl); rActions.appendChild(apply);
+    sec.appendChild(rActions);
+    reportHost.appendChild(sec);
+  }
+
+  // 回訪時顯示先前生成的報告
+  renderReportBox(getVal('ai_report',''), getVal('ai_fields',{}));
+
+  /* --- 導覽 --- */
+  const nav = el('div','actions-row');
+  const backBtn = el('button','btn btn-ghost','← 回起點');
+  backBtn.addEventListener('click', ()=> goTo(currentIndex-1));
+  const nextBtn = el('button','btn btn-primary','進入工作坊 →');
+  nextBtn.addEventListener('click', ()=> goTo(currentIndex+1));
+  nav.appendChild(backBtn); nav.appendChild(nextBtn);
+  wrap.appendChild(nav);
+
+  content.appendChild(wrap);
 }
 
 /* ---------------------------------------------------------
@@ -816,7 +1192,7 @@ function renderIntro(content){
   const hh = el('div','field-card-header');
   hh.appendChild(el('h3',null,'這套工作坊怎麼用'));
   howto.appendChild(hh);
-  howto.appendChild(el('p',null,'流程依你上面的選擇而定：回顧過去、自我探索（能量／價值／別人眼中的你）、現在盤點（稀缺交集）、利基定位是每個人都會走的核心；選「品牌變現」會接著走目標客群、三引擎商業模式、定價與獲客；選「職涯方向」則走職涯路徑設計；最後都會收在時間軸與風險邊界。每一題都設計成問句，請寫下你自己的真實答案——沒有標準答案，也沒有人會看到你的回答。如果一時不知道從哪裡講起，第一步也可以先隨意寫一段自由發揮的文字，再回頭整理。所有內容都自動存在這個瀏覽器裡，你可以隨時關閉、分次填寫，回來時進度會保留。走完之後，會為你生成一張完整的「定位與行動卡」，並根據你的回答自動組出幾個可以直接使用的內容標題草稿，全部都可以下載或列印。'));
+  howto.appendChild(el('p',null,'流程依你上面的選擇而定：回顧過去、自我探索（能量／價值／別人眼中的你）、現在盤點（稀缺交集）、利基定位是每個人都會走的核心；選「品牌變現」會接著走目標客群、三引擎商業模式、定價與獲客；選「職涯方向」則走職涯路徑設計；最後都會收在時間軸與風險邊界。每一題都設計成問句，請寫下你自己的真實答案——沒有標準答案，也沒有人會看到你的回答。如果你手上已經有面談逐字稿或訪談紀錄，也可以先走「AI 訪談分析」，讓 AI 生成定位報告並自動填入建議答案（選用功能，需自備 API 金鑰）。所有內容都自動存在這個瀏覽器裡，你可以隨時關閉、分次填寫，回來時進度會保留。走完之後，會為你生成一張完整的「定位與行動卡」，並根據你的回答自動組出幾個可以直接使用的內容標題草稿，全部都可以下載或列印。'));
   wrap.appendChild(howto);
 
   content.appendChild(wrap);
