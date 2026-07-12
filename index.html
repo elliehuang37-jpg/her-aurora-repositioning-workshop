@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>個人品牌定位體檢</title>
+<title>個人品牌商業定位體檢</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@
   .side-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
   .side-step{
     display:flex;align-items:center;gap:11px;
-    padding:8px 12px;border-radius:10px;cursor:pointer;
+    padding:7px 12px;border-radius:10px;cursor:pointer;
     color:var(--text-mute);font-size:13px;
     border:1px solid transparent;
     transition:background .15s,color .15s,border-color .15s;
@@ -98,7 +98,7 @@
   .hero{text-align:center;margin:30px 0 40px;}
   .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--gold);margin-bottom:14px;}
   .hero h1{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.25;margin:0 0 16px;color:var(--gold-bright);}
-  .hero .sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--text-soft);margin:0 auto 26px;line-height:1.7;max-width:560px;}
+  .hero .sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--text-soft);margin:0 auto 26px;line-height:1.7;max-width:580px;}
   .meta-row{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:13px;color:var(--text-mute);justify-content:center;margin-bottom:30px;}
   .meta-row span b{color:var(--text-soft);font-weight:500;}
 
@@ -111,12 +111,24 @@
   .field-card-header .note{font-size:12px;color:var(--text-mute);font-style:italic;text-align:right;}
 
   /* ---------- 問診卡 ---------- */
-  .quiz-wrap{max-width:640px;margin:0 auto;}
+  .quiz-wrap{max-width:660px;margin:0 auto;}
+  .coach-echo{
+    background:rgba(203,162,75,.07);border:1px solid var(--border-soft);
+    border-radius:10px;padding:10px 16px;margin-bottom:24px;
+    font-size:13px;color:var(--text-mute);
+  }
+  .coach-echo b{color:var(--gold);font-weight:500;}
   .quiz-section-label{font-family:var(--mono);font-size:12px;letter-spacing:2.5px;color:var(--gold);margin-bottom:8px;}
-  .quiz-counter{font-family:var(--mono);font-size:12px;color:var(--text-mute);margin-bottom:26px;}
-  .quiz-q{font-family:var(--serif);font-size:29px;line-height:1.45;color:var(--gold-bright);font-weight:600;margin:0 0 10px;}
-  .quiz-hint{font-size:13.5px;color:var(--text-mute);margin:0 0 24px;font-style:italic;}
+  .quiz-counter{font-family:var(--mono);font-size:12px;color:var(--text-mute);margin-bottom:24px;}
+  .quiz-q{font-family:var(--serif);font-size:28px;line-height:1.45;color:var(--gold-bright);font-weight:600;margin:0 0 14px;}
+  .quiz-subs{margin:0 0 14px;padding-left:2px;list-style:none;}
+  .quiz-subs li{
+    font-size:14.5px;color:var(--text-soft);margin-bottom:8px;padding-left:20px;position:relative;
+  }
+  .quiz-subs li::before{content:'—';position:absolute;left:0;color:var(--gold-dim);}
+  .quiz-hint{font-size:13.5px;color:var(--text-mute);margin:0 0 22px;font-style:italic;}
   .quiz-hint b{color:var(--gold);}
+  .quiz-extra-label{font-size:13.5px;color:var(--text-soft);margin:18px 0 8px;font-weight:500;}
 
   input[type="text"], input[type="password"], textarea{
     width:100%;background:var(--bg-deep-2);border:1px solid var(--border);color:var(--text);
@@ -194,6 +206,13 @@
   }
   .coach-box b{color:var(--gold-bright);}
 
+  .confirm-box{
+    background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px 26px;margin-top:6px;
+  }
+  .confirm-box h4{font-family:var(--serif);font-size:19px;color:var(--gold-bright);margin:0 0 12px;}
+  .confirm-box ol{margin:0;padding-left:22px;color:var(--text-soft);font-size:14.5px;line-height:2;}
+
   .final-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
 
   .report-box{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;line-height:1.85;font-size:14.5px;color:var(--text-soft);}
@@ -212,15 +231,15 @@
     body{background:#fff;color:#1a1a1a;}
     .sidebar,.topbar,.actions-row,.final-actions,.no-print{display:none !important;}
     .content{max-width:100%;padding:0;}
-    .summary-card,.coach-box,.report-box{background:#fff;border-color:#ccc;color:#1a1a1a;}
-    .summary-item p,.summary-section h3,.report-box,.coach-box{color:#1a1a1a;}
+    .summary-card,.coach-box,.report-box,.confirm-box{background:#fff;border-color:#ccc;color:#1a1a1a;}
+    .summary-item p,.summary-section h3,.report-box,.coach-box,.confirm-box ol{color:#1a1a1a;}
   }
 
   @media (max-width:900px){
     .sidebar{display:none;}
     .content{padding:30px 20px 70px;}
     .topbar{padding:14px 20px;}
-    .quiz-q{font-size:24px;}
+    .quiz-q{font-size:23px;}
     .hero h1{font-size:32px;}
   }
 </style>
@@ -234,7 +253,7 @@
       <svg class="mark" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="#CBA24B" stroke-width="1.4"/><path d="M30 14 L38 20 L38 32 C38 40 34 45 30 47 C26 45 22 40 22 32 L22 20 Z" fill="none" stroke="#CBA24B" stroke-width="1.6"/><path d="M24 30 L28 35 L37 22" fill="none" stroke="#EBCE86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div>
         <div class="wordmark">POSITIONING COMPASS</div>
-        <div class="tagline">個人品牌定位體檢</div>
+        <div class="tagline">個人品牌商業定位體檢</div>
       </div>
     </div>
     <div class="side-divider"></div>
@@ -257,12 +276,13 @@
 
 <script>
 /* =========================================================
-   POSITIONING COMPASS — 個人品牌定位體檢
-   體檢模式：一次只問一題，問診完成後生成「檔案更新建議」
+   POSITIONING COMPASS — 個人品牌商業定位體檢
+   體檢模式：一次只問一題（收集 10 個面向），
+   問診完成後生成「待確認的檔案更新建議」
    Vanilla JS, single file, localStorage persistence
    ========================================================= */
 
-const STORAGE_KEY = 'positioningCheckup_v1';
+const STORAGE_KEY = 'positioningCheckup_v2';
 const AI_KEY_STORAGE = 'pc_anthropic_key';
 let state = {};
 try { state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e){ state = {}; }
@@ -271,112 +291,108 @@ function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 function setVal(key, val){ state[key] = val; persist(); }
 function getVal(key, fallback){ return (state[key] === undefined || state[key] === null) ? fallback : state[key]; }
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 /* ---------------------------------------------------------
-   問診設計 — 十個部分，一次只問一題
-   （以個人品牌顧問／陪跑教練視角設計）
+   問診設計 — 收集 10 個面向，一次只問一題
+   問句與流程參考實戰商業定位診斷的做法
 --------------------------------------------------------- */
-const SECTIONS = [
-  { id:'who',      name:'我是誰' },
-  { id:'goal',     name:'我的目標' },
-  { id:'biz',      name:'業務與產品' },
-  { id:'audience', name:'目標客群' },
-  { id:'habit',    name:'工作習慣' },
-  { id:'content',  name:'內容偏好' },
-  { id:'stage',    name:'當前階段' },
-  { id:'acq',      name:'獲客方式' },
-  { id:'block',    name:'最大卡點' },
-  { id:'week',     name:'未來 7 天' },
-];
-
 const QUESTIONS = [
-  /* 一、我是誰 —— 先認識現在的你 */
-  { key:'intro_self', section:'who', type:'textarea',
-    q:'先來認識你。請自我介紹：你現在的身分是什麼？在做什麼？是怎麼走到今天這一步的？',
-    hint:'用你跟新朋友介紹自己的方式就好，三到五句話。不用寫得體面，寫得<b>真實</b>比較重要。',
-    placeholder:'例如：我是〇〇，目前在〇〇產業做〇〇，做了 N 年。之前……現在同時在……' },
-  { key:'intro_oneliner', section:'who', type:'text',
-    q:'如果只能用一句話告訴陌生人「你是做什麼的」，你現在會怎麼說？',
-    hint:'寫最直覺的版本。體檢的第一步是<b>先記錄現況</b>，之後才知道要調整什麼。',
-    placeholder:'我是……，我幫助／我在做……' },
+  { key:'q1_who', nav:'我是誰', type:'textarea',
+    q:'請用 2–3 句話，描述你現在的身份與專業背景。',
+    subs:[
+      '你的核心專長是什麼？',
+      '你目前主要做什麼工作？',
+      '有沒有特別值得一提的經歷、戰績或資格？（得過的獎、被報導過、主導過的專案……）',
+    ],
+    hint:'慢慢來，不用一次說完。之後想到什麼，隨時可以回來這一題補充——實戰中，補充的細節往往最關鍵。',
+    placeholder:'例如：我的核心專長是……我目前在……曾經……' },
 
-  /* 二、我的目標 */
-  { key:'goal_year', section:'goal', type:'textarea',
-    q:'想像一年後：你希望別人提到你的名字時，聯想到什麼？',
-    hint:'可以是一個專業身分、一種印象、或一件代表作。這一題在幫你定義「品牌」兩個字對你的意義。',
-    placeholder:'例如：提到「業務卡關」就會想到我／某個領域說話有份量的人／出了一堂代表課……' },
-  { key:'goal_type', section:'goal', type:'radio',
-    q:'這次認真經營個人品牌，你最想達成的目標是哪一種？',
-    hint:'都想要很正常，但教練要你<b>只選一個最痛的</b>——目標決定後面所有策略。',
-    options:['增加收入，打造第二曲線','轉職或職涯轉型的跳板','建立專業影響力與話語權','為現有事業／工作帶進客戶','還在探索，想先找到方向'] },
+  { key:'q2_goal', nav:'我的目標', type:'textarea',
+    q:'你現階段最想達成的商業目標是什麼？',
+    subs:[
+      '想達到什麼樣的收入水準？',
+      '想建立什麼樣的事業或產品？',
+      '或是想解決哪個具體的商業問題？',
+    ],
+    hint:'不只一個目標也沒關係（例如公司線＋個人品牌線），全部寫下來，我們一起整理。',
+    placeholder:'例如：我想打造個人品牌成功變現，規劃的產品包含……' },
 
-  /* 三、業務模式／產品方向 */
-  { key:'biz_current', section:'biz', type:'chips',
-    q:'你目前（或已在規劃中）的變現方式有哪些？',
-    hint:'可複選。誠實勾現況，「還沒有」也是很重要的體檢數據。',
-    options:['主業薪資','一對一諮詢／服務','課程或工作坊','接案／專案合作','實體或電商產品','廣告／業配／聯盟行銷','還沒有，規劃中'] },
-  { key:'biz_dream', section:'biz', type:'textarea',
-    q:'如果半年內只能推出「一個」產品或服務，你最想做的是什麼？',
-    hint:'還沒想清楚也沒關係，寫下目前腦中的念頭。這一題在測你的<b>直覺方向</b>。',
-    placeholder:'例如：一堂線上課／一對一陪跑方案／一個訂閱制社群／一本電子書……' },
+  { key:'q3_biz', nav:'業務與產品', type:'textarea',
+    q:'聊聊你的業務模式與產品方向。',
+    subs:[
+      '你想做（或已有）的產品是什麼？現在的狀態：已經在賣，還是規劃中？',
+      '它們之間的關係怎麼設計？例如：哪個是引流品、哪個是入門品、哪個是高客單價核心產品？還是各自獨立？',
+      '你個人品牌的核心定位想打什麼標籤？例如：「業務銷售教練」「AI 轉型顧問」「教育培訓專家」——目前傾向哪一個，還是正在取捨？',
+    ],
+    hint:'還在取捨很正常——照實寫，<b>取捨正是這次體檢要幫你做的事</b>。',
+    placeholder:'例如：電子書（引流）→ 一對一諮詢 → 教練陪跑／線上課程……標籤還在 A 與 B 之間取捨……' },
 
-  /* 四、目標客群 */
-  { key:'aud_who', section:'audience', type:'textarea',
-    q:'你最想幫助的是誰？請描述「一個具體的人」。',
-    hint:'教練訣竅：想著一位<b>真實認識的人</b>來寫——他的身分、年齡、正在為什麼煩惱。寫「所有人」等於寫「沒有人」。',
-    placeholder:'例如：35 歲的業務主管小雅，帶團隊三年，最近業績卡關開始自我懷疑……' },
-  { key:'aud_pain', section:'audience', type:'textarea',
-    q:'這群人最常向你求助什麼？或者，他們最需要被解決的問題是什麼？',
-    hint:'別人實際來找你的原因，往往比你自認的專長更接近市場需求。',
-    placeholder:'例如：常有人私訊問我……／他們最卡的其實是……' },
+  { key:'q4_audience', nav:'目標客群', type:'textarea',
+    q:'你想服務的對象是誰？請盡量具體。',
+    subs:[
+      '你理想的第一批客戶是什麼樣的人？產業、職級、公司規模、年齡層？',
+      '他們現在最痛的 1–2 個問題是什麼？你憑什麼認為他們會願意付費解決？',
+      '這些人現在有沒有已經在付費解決類似問題？例如：他們買誰的書、上誰的課、找誰諮詢？',
+    ],
+    hint:'有兩群客群也照實寫——教練之後會幫你排出主攻與次要。',
+    placeholder:'例如：28–50 歲的……他們的痛點是……他們現在會付費給……' },
 
-  /* 五、工作習慣 */
-  { key:'habit_time', section:'habit', type:'radio',
-    q:'誠實盤點：每週你「實際」能投入個人品牌的時間有多少？',
-    hint:'是實際做得到的，不是理想中的。時間預算決定策略的大小。',
-    options:['3 小時以內','3 – 5 小時','5 – 10 小時','10 小時以上'] },
-  { key:'habit_rhythm', section:'habit', type:'radio',
-    q:'你的工作節奏比較像哪一種？',
-    hint:'沒有好壞，只有適不適合。內容策略要順著你的天性設計，才走得久。',
-    options:['每天固定一小段時間，穩定累積','集中一天批量完成一週的量','有靈感才動工，時間不固定','需要死線（deadline）推著走'] },
+  { key:'q5_habit', nav:'工作習慣', type:'textarea',
+    q:'你目前一週大約能撥出多少時間，經營個人品牌與產品開發？',
+    subs:[
+      '這些時間通常集中在哪些時段？例如：平日晚上、週末？',
+      '你習慣用什麼工具或平台來產出內容、管理工作？',
+    ],
+    hint:'寫「實際做得到」的，不是理想值——時間預算決定策略的大小。',
+    placeholder:'例如：一週約 6 小時，平日晚上＋週末……我習慣用……' },
 
-  /* 六、內容偏好 */
-  { key:'content_form', section:'content', type:'chips',
-    q:'哪種創作形式讓你做起來最有能量？',
-    hint:'可複選，但建議想清楚<b>哪一種你能連續做 100 次不厭倦</b>——那才是你的主形式。',
-    options:['寫文字（貼文／文章）','短影音','直播或口說','圖文／簡報設計','Podcast／音頻','實體活動／授課'] },
-  { key:'content_platform', section:'content', type:'chips',
-    q:'你目前主要經營（或最想經營）的平台是？',
-    hint:'可複選。教練提醒：起步階段<b>一個主平台</b>做深，勝過五個平台都淺。',
-    options:['Instagram','Facebook','Threads','LinkedIn','YouTube','TikTok','LINE 社群','部落格／電子報'] },
+  { key:'q6_content', nav:'內容偏好', type:'textarea',
+    q:'你傾向用什麼形式輸出內容、觸及你的目標客群？',
+    subs:[
+      '例如：短影音（Reels / TikTok / Shorts）、長影片（YouTube）、圖文（Threads / IG / FB）、電子報、Podcast、線上直播？',
+      '有沒有已經開始經營的平台？目前成果如何？還是都還沒開始？',
+    ],
+    hint:'「開始了但還沒成果」也是重要的體檢數據，照實寫。',
+    placeholder:'例如：我傾向用輪播貼文＋短影片，目前有嘗試 IG，但……' },
 
-  /* 七、當前階段 */
-  { key:'stage', section:'stage', type:'radio',
-    q:'你的個人品牌，現在走到哪個階段？',
-    hint:'像體檢量血壓一樣，照實選。不同階段的處方完全不同。',
-    options:['還沒開始，只有想法','剛起步：發過內容，但還不穩定','穩定經營中，但成長停滯','有關注度，但變現困難','已有收入，想放大規模'] },
+  { key:'q7_stage', nav:'當前階段', type:'radio',
+    q:'你現在的個人品牌事業，處於什麼階段？',
+    hint:'請選最接近的一項。不同階段的處方完全不同。',
+    options:[
+      '探索期：還在測試方向，幾乎沒有公開內容或產品',
+      '起步期：已經開始發內容，但還沒有收費產品或付費客戶',
+      '驗證期：已有收費產品，正在驗證市場反應，收入還不穩定',
+      '成長期：已有穩定付費客戶和收入，想擴大規模',
+    ] },
 
-  /* 八、獲客方式 */
-  { key:'acq', section:'acq', type:'chips',
-    q:'目前你的客戶、學生或合作機會，主要從哪裡來？',
-    hint:'可複選。「還沒有客戶」也照實勾——這正是體檢要找出來的。',
-    options:['朋友與口碑轉介','社群內容吸引','既有人脈圈','主動陌生開發','平台或接案網站','還沒有客戶'] },
+  { key:'q8_channels', nav:'獲客方式', type:'chips',
+    q:'你目前（或計畫中）打算如何讓目標客群找到你？',
+    hint:'可複選。「還沒有想法」也照實勾——這正是體檢要找出來的。',
+    options:['SEO','社群經營','異業合作','演講邀約','口碑轉介','付費廣告','私域（LINE / Email list）','還沒有想法'],
+    extra:{ key:'q8_extra', type:'text',
+      label:'另外——你過去有沒有累積過可以複製到個人品牌的獲客資產？（例如：經營過的社群、名單、私域流量經驗、人脈圈）',
+      placeholder:'選填，例如：過去在公司做過 LINE 私域營運，希望複製到個人品牌' } },
 
-  /* 九、最大卡點 */
-  { key:'block_main', section:'block', type:'textarea',
-    q:'說真的——現在最卡住你的「一件事」是什麼？',
-    hint:'寫<b>最真實</b>的那個，不是最體面的那個。這一題是整個體檢最重要的一題。',
-    placeholder:'例如：其實我不敢公開露臉／內容發了都沒人看讓我很挫折／我根本不知道要定位成什麼……' },
-  { key:'block_type', section:'block', type:'radio',
-    q:'你覺得這個卡點的「本質」比較接近哪一種？',
-    hint:'卡點分類決定解法：方向問題用定位解、方法問題用系統解、心理問題要先被看見。',
-    options:['方向不清楚，不知道要聚焦哪裡','時間不夠，被本業與生活塞滿','缺方法，不知道具體該怎麼做','心裡的關卡：怕被評價、不敢曝光','資源或人脈不足'] },
+  { key:'q9_block', nav:'最大卡點', type:'textarea',
+    q:'目前阻礙你往前推進的「最大困難」是什麼？',
+    subs:[
+      '時間不夠用？','不知道從哪個產品開始？','定位還沒釐清，不知道要打哪群人？',
+      '不確定內容要怎麼產出？','技術門檻（架站、金流、工具串接）？','還是其他？',
+    ],
+    hint:'寫<b>最真實</b>的那個，不是最體面的那個。這是整個體檢最重要的一題。',
+    placeholder:'例如：我對自己的定位還是相當模糊，不知道要打哪個賽道、主攻哪群人……',
+    extra:{ key:'q9_type', type:'radio',
+      label:'它的本質比較接近哪一類？（幫教練開對處方）',
+      options:['定位還沒釐清，不知道打哪群人','不知道從哪個方向／產品開始','不確定內容要怎麼產出','時間不夠用','技術門檻（架站、金流、工具串接）','流量與推廣做不出來'] } },
 
-  /* 十、未來 7 天 */
-  { key:'week_action', section:'week', type:'textarea',
-    q:'最後一題：未來 7 天，如果只做「一件事」來推進個人品牌，你會做什麼？',
-    hint:'教練的私心建議：選一件 <b>2 小時內能完成</b>的具體小事。動起來，比想清楚更重要。',
-    placeholder:'例如：發出第一篇自我介紹貼文／私訊三位理想客戶聊聊／把簡介改成新的一句話定位……' },
+  { key:'q10_week', nav:'未來 7 天', type:'textarea',
+    q:'如果只能選一件事，在未來 7 天內推進，你會想先做什麼？',
+    subs:[
+      '釐清個人定位？','產出第一批內容？','設計第一個最小可行產品（MVP）？','研究競品或市場？','還是其他？',
+    ],
+    hint:'這題幫助教練判斷你目前的<b>優先順序和行動意願</b>。',
+    placeholder:'例如：釐清個人定位' },
 ];
 
 /* ---------------------------------------------------------
@@ -387,44 +403,31 @@ let qIndex = getVal('_qIndex', 0);
 
 function saveNav(){ setVal('_view', view); setVal('_qIndex', qIndex); }
 
-function answeredCount(){
-  return QUESTIONS.filter(q=>{
-    const v = state[q.key];
-    if(Array.isArray(v)) return v.length>0;
-    return v !== undefined && v !== null && String(v).trim() !== '';
-  }).length;
+function isAnswered(q){
+  const v = state[q.key];
+  if(Array.isArray(v)) return v.length>0;
+  return v !== undefined && v !== null && String(v).trim() !== '';
 }
-function sectionDone(secId){
-  return QUESTIONS.filter(q=>q.section===secId).every(q=>{
-    const v = state[q.key];
-    if(Array.isArray(v)) return v.length>0;
-    return v !== undefined && v !== null && String(v).trim() !== '';
-  });
-}
-function firstQuestionOfSection(secId){
-  return QUESTIONS.findIndex(q=>q.section===secId);
-}
+function answeredCount(){ return QUESTIONS.filter(isAnswered).length; }
 
 function renderSidebar(){
   const ul = document.getElementById('sideSteps');
   ul.innerHTML='';
-
-  const items = [{id:'_intro', name:'起點'}].concat(SECTIONS).concat([{id:'_report', name:'體檢報告'}]);
+  const items = [{id:'_intro', name:'起點'}]
+    .concat(QUESTIONS.map((q,i)=>({id:i, name:q.nav})))
+    .concat([{id:'_report', name:'檔案更新建議'}]);
   items.forEach((it, i)=>{
-    let active = false, done = false;
+    let active=false, done=false;
     if(it.id==='_intro'){ active = view==='intro'; }
     else if(it.id==='_report'){ active = view==='report'; done = answeredCount()===QUESTIONS.length && getVal('_completed',false); }
-    else{
-      active = view==='quiz' && QUESTIONS[qIndex] && QUESTIONS[qIndex].section===it.id;
-      done = sectionDone(it.id);
-    }
+    else{ active = view==='quiz' && qIndex===it.id; done = isAnswered(QUESTIONS[it.id]); }
     const li = el('li','side-step' + (active?' active':'') + (done && !active?' done':''));
     li.appendChild(el('div','num','<span>'+i+'</span>'));
     li.appendChild(el('div',null,it.name));
     li.addEventListener('click', ()=>{
       if(it.id==='_intro'){ view='intro'; }
       else if(it.id==='_report'){ view='report'; }
-      else{ view='quiz'; qIndex = firstQuestionOfSection(it.id); }
+      else{ view='quiz'; qIndex=it.id; }
       saveNav(); render();
     });
     ul.appendChild(li);
@@ -435,8 +438,7 @@ function renderSidebar(){
   document.getElementById('progressFillSide').style.width = pct + '%';
   document.getElementById('progressLabelSide').textContent = n===0 ? '尚未開始' : (n===QUESTIONS.length ? '問診完成！' : '已回答 ' + n + ' / ' + QUESTIONS.length + ' 題');
   document.getElementById('pctLabel').textContent = view==='quiz' ? ('第 ' + (qIndex+1) + ' / ' + QUESTIONS.length + ' 題') : (pct + '%');
-  const secName = view==='intro' ? '起點' : (view==='report' ? '體檢報告' : (SECTIONS.find(s=>s.id===QUESTIONS[qIndex].section)||{}).name);
-  document.getElementById('crumbTitle').textContent = secName;
+  document.getElementById('crumbTitle').textContent = view==='intro' ? '起點' : (view==='report' ? '檔案更新建議' : QUESTIONS[qIndex].nav);
 }
 
 function render(){
@@ -457,9 +459,9 @@ function renderIntro(content){
   const wrap = el('div', null);
 
   const hero = el('div','hero');
-  hero.appendChild(el('div','eyebrow','POSITIONING COMPASS · BRAND CHECK-UP'));
-  hero.appendChild(el('h1',null,'個人品牌定位體檢'));
-  hero.appendChild(el('p','sub','像健康檢查一樣，由品牌教練一次問你一個問題——從「你是誰」開始，走過目標、產品、客群、習慣與卡點，最後生成一份可以直接使用的「我的檔案」更新建議。'));
+  hero.appendChild(el('div','eyebrow','POSITIONING COMPASS · BUSINESS CHECK-UP'));
+  hero.appendChild(el('h1',null,'個人品牌商業定位體檢'));
+  hero.appendChild(el('p','sub','我們進入體檢模式：教練會一步一步幫你檢視業務定位，總共收集 10 個面向的資訊，一次只問一個問題。完成後生成一份「待確認的檔案更新建議」——由你逐條確認後才算數。'));
   const meta = el('div','meta-row');
   meta.innerHTML = `
     <span>形式　<b>一次一題 × ${QUESTIONS.length} 題</b></span>
@@ -473,11 +475,7 @@ function renderIntro(content){
   startBtn.addEventListener('click', ()=>{
     view='quiz';
     if(n>0){
-      const idx = QUESTIONS.findIndex(q=>{
-        const v = state[q.key];
-        if(Array.isArray(v)) return v.length===0;
-        return v===undefined || v===null || String(v).trim()==='';
-      });
+      const idx = QUESTIONS.findIndex(q=>!isAnswered(q));
       qIndex = idx===-1 ? QUESTIONS.length-1 : idx;
     } else qIndex = 0;
     saveNav(); render();
@@ -501,46 +499,58 @@ function renderIntro(content){
   const hh = el('div','field-card-header');
   hh.appendChild(el('h3',null,'這份體檢會怎麼進行'));
   how.appendChild(hh);
-  how.appendChild(el('p',null,'教練會依序問你十個部分：<b style="color:var(--gold-bright);">我是誰 → 我的目標 → 業務與產品 → 目標客群 → 工作習慣 → 內容偏好 → 當前階段 → 獲客方式 → 最大卡點 → 未來 7 天重點</b>。一次只問一題，答不出來可以先跳過，回答會自動儲存，隨時可以關掉下次再繼續。'));
-  how.appendChild(el('p',null,'問診完成後，會立刻生成一份「檔案更新建議」——包含：我是誰／用戶檔案、我的目標、業務模式與產品方向、工作習慣與內容偏好、當前重點、長期卡點，以及教練快評。可以下載、列印，或再用 AI 生成深度定位報告。'));
+  how.appendChild(el('p',null,'教練會依序收集 10 個面向：<b style="color:var(--gold-bright);">我是誰 → 我的目標 → 業務模式／產品方向 → 目標客群 → 工作習慣 → 內容偏好 → 當前階段 → 獲客方式 → 最大卡點 → 未來 7 天重點</b>。一次只問一題；每答完一題，教練會「收到、先記下」，再問下一題。答不出來可以先跳過，之後從左側目錄回來補充——實戰中，事後補充的細節往往最關鍵。'));
+  how.appendChild(el('p',null,'完成問診後，會生成一份「<b style="color:var(--gold-bright);">檔案更新建議（待確認）</b>」，包含：我是誰／用戶檔案、我的目標、業務模式／產品方向、工作習慣／內容偏好、當前重點、長期卡點——這只是建議草案，不會自動變成最終答案，請你逐條確認、修改或補充。之後還可以交給 AI 教練做定位取捨建議。'));
   wrap.appendChild(how);
 
   const priv = el('div','field-card');
   const ph = el('div','field-card-header');
   ph.appendChild(el('h3',null,'隱私'));
   priv.appendChild(ph);
-  priv.appendChild(el('p',null,'所有回答只儲存在你這台裝置的瀏覽器裡，沒有後端、沒有資料庫，也沒有任何人看得到。唯一的例外是報告頁的「AI 深度分析」選用功能——只有在你主動按下生成時，你的檔案才會傳送到 Anthropic（Claude）API 分析。'));
+  priv.appendChild(el('p',null,'所有回答只儲存在你這台裝置的瀏覽器裡，沒有後端、沒有資料庫，也沒有任何人看得到。唯一的例外是報告頁的「AI 定位建議」選用功能——只有在你主動按下生成時，你的檔案才會傳送到 Anthropic（Claude）API 分析。'));
   wrap.appendChild(priv);
 
   content.appendChild(wrap);
 }
 
 /* ---------------------------------------------------------
-   問診：一次一題
+   問診：一次一題（收到 → 記下 → 問下一題）
 --------------------------------------------------------- */
 function renderQuestion(content){
   const q = QUESTIONS[qIndex];
-  const sec = SECTIONS.find(s=>s.id===q.section);
-  const secIdx = SECTIONS.indexOf(sec)+1;
-
   const wrap = el('div','quiz-wrap');
-  wrap.appendChild(el('div','quiz-section-label','第 ' + secIdx + ' 部分／10 ・ ' + sec.name));
+
+  // 教練回放：上一題「收到，先記下」
+  if(qIndex>0){
+    const prev = QUESTIONS[qIndex-1];
+    if(isAnswered(prev)){
+      const v = state[prev.key];
+      const snippet = Array.isArray(v) ? v.join('、') : String(v);
+      wrap.appendChild(el('div','coach-echo','<b>✓ 收到，先記下。</b>上一題（' + prev.nav + '）：「' + escHtml(snippet.slice(0,64)) + (snippet.length>64?'…':'') + '」'));
+    }
+  }
+
+  wrap.appendChild(el('div','quiz-section-label','第 ' + (qIndex+1) + ' 題 ・ ' + q.nav));
   wrap.appendChild(el('div','quiz-counter','QUESTION ' + (qIndex+1) + ' / ' + QUESTIONS.length));
   wrap.appendChild(el('h2','quiz-q', q.q));
+  if(q.subs && q.subs.length){
+    const ul = el('ul','quiz-subs');
+    q.subs.forEach(s=> ul.appendChild(el('li',null,s)));
+    wrap.appendChild(ul);
+  }
   if(q.hint) wrap.appendChild(el('p','quiz-hint','💡 ' + q.hint));
 
-  let inputHost = el('div', null);
+  const inputHost = el('div', null);
   let focusEl = null;
 
   if(q.type==='textarea'){
     const ta = document.createElement('textarea');
     ta.placeholder = q.placeholder || '';
     ta.value = getVal(q.key,'');
+    const counter = el('div','counter','目前 ' + ta.value.length + ' 字');
     ta.addEventListener('input', ()=>{ setVal(q.key, ta.value); counter.textContent = '目前 ' + ta.value.length + ' 字'; renderSidebar(); });
     inputHost.appendChild(ta);
-    const counter = el('div','counter','目前 ' + String(getVal(q.key,'')).length + ' 字');
     inputHost.appendChild(counter);
-    // 麥克風口述
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(SR){
       const micRow = el('div','import-actions');
@@ -575,7 +585,7 @@ function renderQuestion(content){
         [...group.children].forEach(c=>{ c.classList.remove('selected'); c.querySelector('input').checked=false; });
         row.classList.add('selected'); r.checked=true;
         renderSidebar();
-        setTimeout(goNext, 260);   // 單選後自動進下一題，體感更像對談
+        if(!q.extra) setTimeout(goNext, 260);   // 單選後自動進下一題，像對談的節奏
       });
       group.appendChild(row);
     });
@@ -597,6 +607,36 @@ function renderQuestion(content){
     });
     inputHost.appendChild(chips);
   }
+
+  // 附加子題（例如：獲客資產補充、卡點分類）
+  if(q.extra){
+    inputHost.appendChild(el('div','quiz-extra-label', q.extra.label));
+    if(q.extra.type==='text'){
+      const input = document.createElement('input');
+      input.type='text';
+      input.placeholder = q.extra.placeholder || '';
+      input.value = getVal(q.extra.key,'');
+      input.addEventListener('input', ()=> setVal(q.extra.key, input.value));
+      inputHost.appendChild(input);
+    } else if(q.extra.type==='radio'){
+      const group = el('div','radio-group');
+      const current = getVal(q.extra.key,'');
+      q.extra.options.forEach(opt=>{
+        const row = el('div','radio-option' + (current===opt?' selected':''));
+        const r = document.createElement('input');
+        r.type='radio'; r.name=q.extra.key; r.checked = current===opt;
+        row.appendChild(r);
+        row.appendChild(el('span',null,opt));
+        row.addEventListener('click', ()=>{
+          setVal(q.extra.key, opt);
+          [...group.children].forEach(c=>{ c.classList.remove('selected'); c.querySelector('input').checked=false; });
+          row.classList.add('selected'); r.checked=true;
+        });
+        group.appendChild(row);
+      });
+      inputHost.appendChild(group);
+    }
+  }
   wrap.appendChild(inputHost);
 
   function goNext(){
@@ -616,7 +656,7 @@ function renderQuestion(content){
   right.style.display='flex'; right.style.alignItems='center'; right.style.gap='16px';
   const skip = el('button','skip-link','這題先跳過');
   skip.addEventListener('click', goNext);
-  const nextBtn = el('button','btn btn-primary', qIndex===QUESTIONS.length-1 ? '完成問診，看體檢報告 →' : '下一題 →');
+  const nextBtn = el('button','btn btn-primary', qIndex===QUESTIONS.length-1 ? '完成問診，生成檔案更新建議 →' : '下一題 →');
   nextBtn.addEventListener('click', goNext);
   right.appendChild(skip);
   right.appendChild(nextBtn);
@@ -660,85 +700,76 @@ function toggleDictation(btn, ta, key){
 }
 
 /* ---------------------------------------------------------
-   體檢報告：教練快評 + 檔案更新建議
+   檔案更新建議（待確認）：教練快評 + 六大區塊 + 請你確認
 --------------------------------------------------------- */
 function ans(key){ const v = getVal(key,''); if(Array.isArray(v)) return v.length? v.join('、') : ''; return String(v||'').trim(); }
 function orEmpty(s){ return s || '（未回答）'; }
 
 const STAGE_ADVICE = {
-  '還沒開始，只有想法':'你在「起跑線」階段。現在最不需要的是完美計畫，最需要的是第一篇公開內容。先求有、再求好——你的第一批讀者不會記得你起步時的粗糙。',
-  '剛起步：發過內容，但還不穩定':'你在「建立節奏」階段。這個階段的目標不是爆紅，是穩定：先設計一個你「再忙都做得到」的最低發文頻率，連續執行六週，比任何技巧都重要。',
-  '穩定經營中，但成長停滯':'你在「定位收斂」階段。停滯通常不是不夠努力，而是定位太寬、內容太散。回頭看你過去表現最好的 20% 內容，把它變成你的主軸。',
-  '有關注度，但變現困難':'你在「信任轉換」階段。流量到變現中間缺的是「入門產品」：設計一個低門檻、低價格的第一次付費體驗（診斷、諮詢、小工作坊），讓關注者跨出第一步。',
-  '已有收入，想放大規模':'你在「槓桿放大」階段。此時的關鍵是把你的方法論產品化：從賣時間（一對一）走向賣系統（課程、社群、授權），並開始建立團隊或自動化流程。',
+  '探索期：還在測試方向，幾乎沒有公開內容或產品':'你在探索期，處方是「小步快測」：不急著蓋產品，先選一個候選定位，發 3–5 篇內容看真實反應。方向是測出來的，不是想出來的。',
+  '起步期：已經開始發內容，但還沒有收費產品或付費客戶':'你在起步期，處方是「建立節奏＋設計第一個收費點」：先穩定最低發文頻率，同時設計一個低門檻的收費產品（例如一次性診斷諮詢），越早收到第一筆錢，越早拿到真實回饋。',
+  '驗證期：已有收費產品，正在驗證市場反應，收入還不穩定':'你在驗證期，處方是「聚焦轉化」：把力氣放在跟前 10 位付費客戶的深度對話上，記錄他們的原話——那是你下一版產品與文案的素材庫。',
+  '成長期：已有穩定付費客戶和收入，想擴大規模':'你在成長期，處方是「槓桿放大」：把方法論產品化，從賣時間走向賣系統（課程、社群、授權），並開始建立可複製的流程。',
 };
 
 const BLOCK_ADVICE = {
-  '方向不清楚，不知道要聚焦哪裡':'你的卡點是「定位問題」——解法不是想更久，而是小規模測試：選兩個候選方向，各發三篇內容，讓市場的真實反應幫你決定。',
-  '時間不夠，被本業與生活塞滿':'你的卡點是「時間結構問題」——先承認時間就是這麼少，然後把策略縮小到匹配：一個平台、一種形式、一週一篇高品質內容，勝過焦慮地什麼都想做。',
-  '缺方法，不知道具體該怎麼做':'你的卡點是「方法問題」——好消息是這最容易解。找一位已經走過你想走的路的人，研究他前 20 篇內容怎麼做的，先模仿結構、再長出自己的聲音。',
-  '心裡的關卡：怕被評價、不敢曝光':'你的卡點是「心理關卡」——這比策略問題更常見也更正常。降低賭注：先在小圈子（限時動態、小社群）練習發聲，累積「發了也沒事」的安全經驗，再逐步放大舞台。',
-  '資源或人脈不足':'你的卡點是「資源問題」——個人品牌恰好是資源最少者的槓桿。先盤點你已有的：舊同事、同學、客戶，一對一地告訴他們你在做什麼。前十個機會幾乎都來自既有網絡。',
+  '定位還沒釐清，不知道打哪群人':'定位卡點的解法不是想更久，而是「取捨＋小規模測試」：選兩個候選賽道各發三篇內容，讓市場反應幫你決定。也可以直接用下方的 AI 定位建議，讓教練根據你的檔案做出取捨判斷。',
+  '不知道從哪個方向／產品開始':'產品起點建議選「離錢最近、離你最熟」的那個——通常是低價的一對一診斷：最快驗證需求、最快拿到第一批客戶的原話。',
+  '不確定內容要怎麼產出':'先解決「說什麼」再解決「怎麼做」：把目標客群最常問你的 10 個問題列出來，每個問題就是一篇內容。形式選你能連續做 100 次不膩的那種。',
+  '時間不夠用':'承認時間就這麼多，把策略縮小到匹配：一個平台、一種形式、一週一篇高品質內容。聚焦不是妥協，是策略。',
+  '技術門檻（架站、金流、工具串接）':'起步階段幾乎所有技術都有免工程師的替代方案：表單收單、私訊成交、現成金流連結。先求能收到第一筆錢，再優化系統。',
+  '流量與推廣做不出來':'先不追流量，先追「精準的 10 個人」：從既有人脈、社群、口碑開始一對一觸及。前十個客戶幾乎都不是靠流量來的。',
 };
 
 function buildCoachNotes(){
   const notes = [];
-  const stage = ans('stage'), block = ans('block_type'), time = ans('habit_time'), goal = ans('goal_type');
+  const stage = ans('q7_stage'), btype = ans('q9_type');
   if(stage && STAGE_ADVICE[stage]) notes.push('<b>階段診斷｜</b>' + STAGE_ADVICE[stage]);
-  if(block && BLOCK_ADVICE[block]) notes.push('<b>卡點處方｜</b>' + BLOCK_ADVICE[block]);
-  if(time==='3 小時以內' && (goal==='增加收入，打造第二曲線' || goal==='轉職或職涯轉型的跳板')){
-    notes.push('<b>教練提醒｜</b>你的目標不小，但每週實際時間在 3 小時以內——這不是做不到，而是必須「極度聚焦」：一個平台、一種內容形式、一個明確的目標客群。任何分散都會讓你半途而廢。');
+  if(btype && BLOCK_ADVICE[btype]) notes.push('<b>卡點處方｜</b>' + BLOCK_ADVICE[btype]);
+  if(ans('q3_biz').length > 30 && /取捨|還在|不確定|模糊|猶豫/.test(ans('q3_biz') + ans('q9_block'))){
+    notes.push('<b>觀察建議｜</b>從你的描述看，你可能同時擁有好幾個專業標籤。教練的觀察是：你的差異化定位往往不在「單選其中一個」，而在<b>幾個資產的交集</b>——這正是下一步 AI 定位建議要幫你取捨的。');
   }
-  const platforms = getVal('content_platform',[]);
-  if(Array.isArray(platforms) && platforms.length>=4){
-    notes.push('<b>教練提醒｜</b>你選了 ' + platforms.length + ' 個平台。起步或重整階段，建議先收斂到一個主平台＋一個備援，等主平台跑出穩定成果再擴張。');
-  }
-  if(ans('week_action')) notes.push('<b>本週約定｜</b>你已經寫下了未來 7 天要做的事：「' + ans('week_action').slice(0,60) + (ans('week_action').length>60?'…':'') + '」。教練唯一的要求：把它排進行事曆的具體時段，而不是「有空再做」。');
+  if(ans('q10_week')) notes.push('<b>本週約定｜</b>你寫下了未來 7 天要推進的事：「' + escHtml(ans('q10_week').slice(0,60)) + (ans('q10_week').length>60?'…':'') + '」。教練唯一的要求：把它排進行事曆的具體時段，而不是「有空再做」。');
   return notes;
 }
 
 function buildProfileSections(){
   return [
     { title:'我是誰／用戶檔案', items:[
-      ['自我介紹', ans('intro_self')],
-      ['現況一句話', ans('intro_oneliner')],
+      ['身份與專業背景', ans('q1_who')],
     ]},
     { title:'我的目標', items:[
-      ['一年後想被聯想到', ans('goal_year')],
-      ['最想達成的目標', ans('goal_type')],
+      ['現階段最想達成的商業目標', ans('q2_goal')],
     ]},
     { title:'業務模式／產品方向', items:[
-      ['目前變現方式', ans('biz_current')],
-      ['半年內最想推出的產品', ans('biz_dream')],
-      ['目標客群（具體的一個人）', ans('aud_who')],
-      ['他們最需要被解決的問題', ans('aud_pain')],
+      ['產品現況、關係設計與定位標籤', ans('q3_biz')],
+      ['目標客群與痛點', ans('q4_audience')],
     ]},
     { title:'工作習慣／內容偏好', items:[
-      ['每週可投入時間', ans('habit_time')],
-      ['工作節奏', ans('habit_rhythm')],
-      ['最有能量的創作形式', ans('content_form')],
-      ['主要經營平台', ans('content_platform')],
+      ['可投入時間、時段與工具', ans('q5_habit')],
+      ['內容形式與平台現況', ans('q6_content')],
     ]},
     { title:'當前重點', items:[
-      ['目前階段', ans('stage')],
-      ['目前獲客來源', ans('acq')],
-      ['未來 7 天的一件事', ans('week_action')],
+      ['目前階段', ans('q7_stage')],
+      ['獲客方式', ans('q8_channels')],
+      ['可複製的獲客資產', ans('q8_extra')],
+      ['未來 7 天優先事項', ans('q10_week')],
     ]},
     { title:'長期卡點', items:[
-      ['最卡住我的一件事', ans('block_main')],
-      ['卡點類型', ans('block_type')],
+      ['最大困難（原話）', ans('q9_block')],
+      ['卡點類型', ans('q9_type')],
     ]},
   ];
 }
 
 function profileToText(){
   const lines = [];
-  lines.push('個人品牌定位體檢 — 檔案更新建議');
+  lines.push('個人品牌商業定位體檢 — 檔案更新建議（待確認）');
   lines.push('生成日期：' + new Date().toLocaleDateString('zh-TW'));
   lines.push('='.repeat(46));
   buildProfileSections().forEach((sec, i)=>{
     lines.push('\n【' + '一二三四五六'[i] + '、' + sec.title + '】');
-    sec.items.forEach(([label, val])=> lines.push(label + '：' + orEmpty(val)));
+    sec.items.forEach(([label, val])=>{ if(label==='可複製的獲客資產' && !val) return; lines.push(label + '：' + orEmpty(val)); });
   });
   const notes = buildCoachNotes();
   if(notes.length){
@@ -751,15 +782,14 @@ function profileToText(){
 function renderReport(content){
   const wrap = el('div', null);
   const header = el('div',null);
-  header.appendChild(el('div','eyebrow','POSITIONING COMPASS · YOUR PROFILE'));
-  header.appendChild(el('h2',null,'你的檔案更新建議'));
-  header.style.marginBottom = '10px';
-  const h2 = header.querySelector('h2');
+  header.appendChild(el('div','eyebrow','POSITIONING COMPASS · PROFILE UPDATE'));
+  const h2 = el('h2',null,'📝 檔案更新建議（待確認）');
   h2.style.cssText = 'font-family:var(--serif);font-size:32px;color:var(--gold-bright);margin:0 0 8px;font-weight:600;';
+  header.appendChild(h2);
   const n = answeredCount();
   header.appendChild(el('p',null, n===QUESTIONS.length
-    ? '問診完成！以下是根據你 ' + QUESTIONS.length + ' 題回答整理出的「我的檔案」更新建議，以及教練快評。可以下載、列印，或往下用 AI 生成深度定位報告。'
-    : '你目前回答了 ' + n + ' / ' + QUESTIONS.length + ' 題。以下是根據現有回答生成的初步檔案；建議回到未完成的部分補齊，體檢會更準。'));
+    ? QUESTIONS.length + ' 題問診完成。以下內容為診斷後的<b style="color:var(--gold-bright);">建議草案</b>，不會自動變成最終答案——請你逐條確認、修改或補充（點左側對應題目即可修改，這裡會即時更新），定稿後再進入下一輪。'
+    : '你目前回答了 ' + n + ' / ' + QUESTIONS.length + ' 題。以下是根據現有回答生成的初步草案；建議點左側回到未回答的題目補齊，體檢會更準。'));
   wrap.appendChild(header);
 
   // 教練快評
@@ -771,20 +801,31 @@ function renderReport(content){
     wrap.appendChild(cs);
   }
 
-  // 檔案六大區塊
+  // 六大檔案區塊
   buildProfileSections().forEach((sec, i)=>{
     const s = el('div','summary-section');
     s.appendChild(el('h3',null,'<span class="idx">0'+(i+1)+'</span> ' + sec.title));
     const card = el('div','summary-card');
     sec.items.forEach(([label, val])=>{
+      if(label==='可複製的獲客資產' && !val) return;
       const item = el('div','summary-item');
       item.appendChild(el('h5',null,label));
-      item.appendChild(el('p', val? null : 'empty', val || '（未回答——點左側對應部分可補答）'));
+      item.appendChild(el('p', val? null : 'empty', val ? escHtml(val) : '（未回答——點左側對應題目可補答）'));
       card.appendChild(item);
     });
     s.appendChild(card);
     wrap.appendChild(s);
   });
+
+  // ✅ 請你確認
+  const confirmBox = el('div','confirm-box');
+  confirmBox.appendChild(el('h4',null,'✅ 請你確認以下事項'));
+  confirmBox.appendChild(el('ol',null,`
+    <li><b>內容確認：</b>以上紀錄有沒有遺漏或需要調整的地方？點左側對應題目即可補充，這裡會即時更新。</li>
+    <li><b>定位傾向：</b>如果必須在你寫下的標籤／客群之間先選「一個」主攻，你的直覺是哪個？（拿不準也沒關係——用下方的 AI 定位建議，讓教練幫你做取捨判斷。）</li>
+    <li><b>下一步：</b>確認後，下載或複製這份檔案，帶著它進入下一輪行動規劃。</li>
+  `));
+  wrap.appendChild(confirmBox);
 
   // 動作列
   const actions = el('div','final-actions no-print');
@@ -793,7 +834,7 @@ function renderReport(content){
     const blob = new Blob([profileToText()], {type:'text/plain;charset=utf-8'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href=url; a.download='個人品牌定位體檢_' + new Date().toISOString().slice(0,10) + '.txt'; a.click();
+    a.href=url; a.download='定位體檢_檔案更新建議_' + new Date().toISOString().slice(0,10) + '.txt'; a.click();
     URL.revokeObjectURL(url);
   });
   const copyBtn = el('button','btn btn-ghost','複製全文');
@@ -808,20 +849,21 @@ function renderReport(content){
   actions.appendChild(dl); actions.appendChild(copyBtn); actions.appendChild(printBtn); actions.appendChild(redo);
   wrap.appendChild(actions);
 
-  // AI 深度分析（選用）
+  // AI 定位建議（選用）
   wrap.appendChild(renderAiCard());
 
-  wrap.appendChild(el('footer','sig','POSITIONING COMPASS · 個人品牌定位體檢　所有回答僅儲存於你的瀏覽器本機'));
+  wrap.appendChild(el('footer','sig','POSITIONING COMPASS · 個人品牌商業定位體檢　所有回答僅儲存於你的瀏覽器本機'));
   content.appendChild(wrap);
 }
 
 /* ---------------------------------------------------------
-   AI 深度定位報告（選用，BYOK：金鑰只存在使用者瀏覽器）
+   AI 定位建議（選用，BYOK：金鑰只存在使用者瀏覽器）
+   模仿實戰顧問的第二階段：定位取捨 → 為什麼 → 產品起點 → 請你確認
 --------------------------------------------------------- */
 function getAiKey(){ try{ return localStorage.getItem(AI_KEY_STORAGE) || ''; }catch(e){ return ''; } }
 
 function mdToHtml(md){
-  const esc = s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const esc = escHtml;
   const bold = s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   const lines = String(md||'').split(/\r?\n/);
   let html = '', inList = false;
@@ -843,23 +885,30 @@ function mdToHtml(md){
   return html;
 }
 
-const AI_SYSTEM_PROMPT = `你是一位資深的個人品牌顧問與陪跑教練。使用者剛完成一份個人品牌定位體檢，會提供他的體檢檔案（以及可能的補充素材，例如訪談逐字稿）。請以教練口吻（稱呼「你」）產出一份具體、可執行的深度定位報告。
+const AI_SYSTEM_PROMPT = `你是一位資深的個人品牌商業定位顧問與陪跑教練。使用者剛完成一份商業定位體檢（10 個面向），會提供他的檔案（以及可能的補充素材）。你的任務是幫他做出「定位取捨」——這是他最需要、也最難自己做的決定。
 
 嚴格原則：
-- 只根據檔案與素材中的真實內容分析，資訊不足處明說「資訊不足」，絕不編造。
-- 繁體中文（台灣用語），語氣像一位犀利但溫暖的陪跑教練。
-- 建議要具體到「可以直接執行」，避免空泛的形容詞。
+- 只根據檔案與素材中的真實內容分析，資訊不足處明說，絕不編造。
+- 繁體中文（台灣用語），教練口吻，稱呼「你」，犀利但溫暖。
+- 必須做出明確的取捨判斷並給理由——不要「都可以」「看你自己」這種答案。
+- 建議要具體到可以直接執行。
 
-請用 Markdown 輸出，結構：
-# 個人品牌深度定位報告
-## 一、整體診斷（三句話總結現況，點出最關鍵的一個矛盾或機會）
-## 二、定位建議（含 2-3 版「我幫助【誰】，透過【方法】，讓他們【改變】」的一句話定位，並說明推薦哪一版與原因）
-## 三、產品與變現路徑（依其階段與時間預算，給出 90 天內的產品建議與順序）
-## 四、內容策略（依其創作偏好、平台與每週時間，給出可持續的內容節奏與比例配置）
-## 五、選題規劃（15 個可直接使用的內容標題，取材自他的真實經歷與客群痛點）
-## 六、獲客建議（從現有來源出發的三個具體動作）
-## 七、卡點的解方（針對他寫下的真實卡點，給出心法＋一個本週可做的小實驗）
-## 八、未來 7 天行動清單（把他寫的那件事拆解成可執行的步驟，具體到天）`;
+請用 Markdown 輸出，結構如下：
+# 🎯 定位建議
+## 一句話定位
+（給出一個明確的主定位標籤，例如「AI 業務變現教練」這種格式，加上一句話定位：專門幫助【誰】，用【什麼方法】，解決【什麼問題】。若資訊不足以下判斷，給 2 個候選版本並說明你推薦哪個）
+## 為什麼建議你主攻這個定位
+（用「你的資產 → 為什麼這個定位能發揮到最大」的格式，逐條對應他檔案中的真實經歷）
+## 次要方向怎麼處理
+（他提到的其他客群或標籤，哪些先放為次要、為什麼、未來什麼時機可以回收）
+## 你需要做的取捨
+（明確列出建議「暫時放下」的標籤或方向，各附一句原因。先打透一個點，再延伸）
+## 建議的產品起點
+（依序 1 → 2 → 3：產品名稱構想、形式、目的。第一個產品要離錢最近、離他最熟）
+## 內容方向同步調整
+（3–5 條「不要發什麼 → 要發什麼」的具體對比，貼合他的客群語言）
+## ✅ 請你確認
+（三個確認問題：1. 這個定位方向你買單嗎？有沒有覺得「這不是我」？ 2. 主攻客群你願意先聚焦嗎？ 3. 這個標籤名稱你覺得順口嗎？想調整成什麼說法？）`;
 
 async function generateAiReport(profileText, extra, key, onStatus){
   const material = profileText + (extra ? ('\n\n【補充素材】\n' + extra) : '');
@@ -869,7 +918,7 @@ async function generateAiReport(profileText, extra, key, onStatus){
     stream: true,
     thinking: {type:'adaptive'},
     system: AI_SYSTEM_PROMPT,
-    messages: [{ role:'user', content: '以下是我的個人品牌定位體檢檔案，請生成深度定位報告：\n\n' + material }],
+    messages: [{ role:'user', content: '以下是我的商業定位體檢檔案，請幫我做定位取捨與建議：\n\n' + material }],
   };
   const resp = await fetch('https://api.anthropic.com/v1/messages', {
     method:'POST',
@@ -901,7 +950,7 @@ async function generateAiReport(profileText, extra, key, onStatus){
       let ev; try{ ev = JSON.parse(line.slice(5).trim()); }catch(e){ continue; }
       if(ev.type==='content_block_delta' && ev.delta && ev.delta.type==='text_delta'){
         text += ev.delta.text;
-        onStatus('分析中…已生成 ' + text.length + ' 字');
+        onStatus('教練分析中…已生成 ' + text.length + ' 字');
       }
       if(ev.type==='message_delta' && ev.delta && ev.delta.stop_reason==='refusal'){
         throw new Error('模型拒絕了此請求，請檢查素材內容後再試');
@@ -917,12 +966,11 @@ function renderAiCard(){
   const card = el('div','field-card');
   card.style.marginTop = '34px';
   const ch = el('div','field-card-header');
-  ch.appendChild(el('h3',null,'AI 深度定位報告（選用）'));
+  ch.appendChild(el('h3',null,'🎯 AI 定位建議（選用）'));
   ch.appendChild(el('div','note','需自備 Claude API 金鑰'));
   card.appendChild(ch);
-  card.appendChild(el('p',null,'把上面的體檢檔案交給 AI 教練，生成一份包含定位公式、90 天產品路徑、內容策略、15 個選題與 7 天行動清單的深度報告。<b style="color:#EBCE86;">按下生成時，你的檔案（與補充素材）會傳送到 Anthropic API 分析</b>——這是本工具唯一對外傳送資料的功能。'));
+  card.appendChild(el('p',null,'拿不準首要定位嗎？把體檢檔案交給 AI 教練，它會直接給你「取捨判斷」：主攻哪個標籤與客群、為什麼你的資產在這個定位發揮最大、哪些方向先放下、產品從哪裡開始、內容怎麼同步調整——最後用三個確認問題跟你對焦。<b style="color:#EBCE86;">按下生成時，你的檔案（與補充素材）會傳送到 Anthropic API 分析</b>——這是本工具唯一對外傳送資料的功能。'));
 
-  // 補充素材
   const extraTa = document.createElement('textarea');
   extraTa.style.marginTop='12px';
   extraTa.placeholder = '（選填）補充素材：可貼上訪談逐字稿、自述、過往貼文等，AI 會一併納入分析…';
@@ -956,7 +1004,6 @@ function renderAiCard(){
   extraRow.appendChild(upBtn); extraRow.appendChild(fileInput);
   card.appendChild(extraRow);
 
-  // 金鑰
   card.appendChild(el('p',null,'<span style="font-size:13px;color:var(--text-mute);">Claude API 金鑰（到 <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> 建立；只儲存在你這台裝置的瀏覽器）</span>'));
   const keyInput = document.createElement('input');
   keyInput.type='password'; keyInput.placeholder='sk-ant-…'; keyInput.value = getAiKey();
@@ -964,19 +1011,19 @@ function renderAiCard(){
   card.appendChild(keyInput);
 
   const genRow = el('div','import-actions');
-  const genBtn = el('button','btn btn-primary','✨ 生成深度定位報告');
+  const genBtn = el('button','btn btn-primary','✨ 生成 AI 定位建議');
   const status = el('div','status-line','');
   genBtn.addEventListener('click', async ()=>{
     const key = getAiKey().trim();
     status.classList.remove('err');
-    if(answeredCount() < 8){ status.classList.add('err'); status.textContent='至少完成 8 題再生成，報告才有參考價值'; return; }
+    if(answeredCount() < 7){ status.classList.add('err'); status.textContent='至少完成 7 題再生成，取捨判斷才有依據'; return; }
     if(!key){ status.classList.add('err'); status.textContent='請先填入 Claude API 金鑰'; return; }
     genBtn.disabled = true;
     status.textContent = '連線中…（通常需要一到數分鐘，請勿關閉頁面）';
     try{
       const report = await generateAiReport(profileToText(), getVal('ai_extra','').trim(), key, s=>{ status.textContent=s; });
       setVal('ai_report', report);
-      status.textContent = '完成！報告在下方';
+      status.textContent = '完成！定位建議在下方';
       renderAiReportBox();
     }catch(err){
       status.classList.add('err');
@@ -997,17 +1044,17 @@ function renderAiCard(){
     const report = getVal('ai_report','');
     if(!report) return;
     const s = el('div','summary-section');
-    s.appendChild(el('h3',null,'<span class="idx">AI</span> 深度定位報告'));
+    s.appendChild(el('h3',null,'<span class="idx">AI</span> 定位建議'));
     const box = el('div','report-box');
     box.innerHTML = mdToHtml(report);
     s.appendChild(box);
     const ra = el('div','final-actions');
-    const dl = el('button','btn btn-primary','下載報告（.txt）');
+    const dl = el('button','btn btn-primary','下載定位建議（.txt）');
     dl.addEventListener('click', ()=>{
       const blob = new Blob([report], {type:'text/plain;charset=utf-8'});
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href=url; a.download='深度定位報告_' + new Date().toISOString().slice(0,10) + '.txt'; a.click();
+      a.href=url; a.download='AI定位建議_' + new Date().toISOString().slice(0,10) + '.txt'; a.click();
       URL.revokeObjectURL(url);
     });
     ra.appendChild(dl);
